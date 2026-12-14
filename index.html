@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест по квантовой физике</title>
+<meta name="claude:search" content="Тест по формулам законов квантовой физики в двух вариантах: выбрать верную запись закона из четырёх или ввести формулу с клавиатуры, с живым предпросмотром и автоматической проверкой. Темы: тепловое излучение, фотоэффект и давление света, эффект Комптона, атом водорода по Бору, волны де Бройля и уравнение Шрёдингера. Есть таблица ввода обозначений, разбор ошибок и вкладка теории с графиками и постоянными — как шпаргалка к контрольной.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1014);--ink:light-dark(#14161a,#eceef2);--mute:light-dark(#596070,#9ba2ae);--line:light-dark(#e2e4ea,#2a2e38);--soft:light-dark(#f3f4f7,#171a21);--acc:light-dark(#2347e6,#8197ff);--ok:light-dark(#0b8043,#45d18a);--bad:light-dark(#cf2f37,#ff6f75);--c4:light-dark(#b42318,#ff7a6e);--c5:light-dark(#b85500,#ffa149);--night:#0b0d13;--hd:"Unbounded",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:var(--hd);font-weight:600;line-height:1.05;margin:0}
+a{color:var(--acc)}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+.katex{font-size:1.07em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.3em 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--night);color:#f2f3f7;padding-bottom:18px}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+.hd h1{font-size:clamp(30px,4.4vw,50px);max-width:15ch}
+.hd p{margin:14px 0 0;max-width:70ch;color:#b9becb;font-size:16px}
+.tabs{display:flex;gap:4px;background:#1b1e29;padding:4px;border-radius:999px;max-width:100%}
+.tabs a{color:#d9dce4;text-decoration:none;padding:0 18px;border-radius:999px;font-weight:600;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+.tabs a[aria-current=page]{background:#fff;color:#0b0d13}
+@media(max-width:560px){.tabs .lg{display:none}.tabs a{padding:0 16px}}
+.spec{position:relative;height:42px;margin-top:22px;background:#03040a;border-radius:6px;overflow:hidden}
+.spec i{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:currentColor;box-shadow:0 0 14px 3px currentColor}
+.scale{height:4px;border-radius:2px;margin-top:6px;background:linear-gradient(90deg,#6a00c8,#5a2bff 9%,#2f4bff 16%,#00a8ff 31%,#00d86a 40%,#9be000 52%,#ffe600 58%,#ff8c00 66%,#ff2a1a 80%,#a00000)}
+.lbl{position:relative;height:22px;font-size:13px;color:#b9becb;margin-top:4px}
+.lbl span{position:absolute;white-space:nowrap}
+.cap{font-size:13px;color:#8d93a1;margin-top:2px}
+</style>
+<header class="band hd">
+<div class="wrap">
+<div class="top">
+<h1>Тест по квантовой физике</h1>
+<nav class="tabs" aria-label="Разделы"><a href="#test" id="tab-c" aria-current="page">Выбор<span class="lg"> формулы</span></a><a href="#input" id="tab-w">Ввод<span class="lg"> формулы</span></a><a href="#theory" id="tab-th">Теория</a></nav>
+</div>
+<p>Формулы законов из задач домашнего задания №2, темы 7–11. Два варианта теста: выбрать верную запись закона или набрать формулу самому.</p>
+<div class="spec" aria-hidden="true"><i style="left:8.88%;color:#8a3dff"></i><i style="left:15.88%;color:#4a5cff"></i><i style="left:31.21%;color:#22c4ff"></i><i style="left:81.26%;color:#ff3b2a"></i></div>
+<div class="scale" aria-hidden="true"></div>
+<div class="lbl" aria-hidden="true"><span style="left:8.88%;transform:translateX(calc(-100% - 4px))">410</span><span style="left:15.88%;transform:translateX(4px)">434</span><span style="left:31.21%;transform:translateX(-50%)">486</span><span style="left:81.26%;transform:translateX(-50%)">656 нм</span></div>
+<div class="cap">Видимые линии водорода — серия Бальмера (задачи 10.4–10.6)</div>
+</div>
+</header>
+
+<style>
+.tv{display:grid;gap:32px;grid-template-columns:minmax(0,1fr);grid-template-areas:"card" "side" "kb"}
+@media(min-width:900px){.tv{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"card side" "kb side";gap:32px 44px;align-items:start}}
+#card{grid-area:card}.side{grid-area:side}#kb{grid-area:kb}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:15px;color:var(--mute)}
+.meta b{color:var(--ink)}
+.bar{display:flex;gap:3px;margin:10px 0 22px}
+.bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.bar i.c{background:var(--acc)}.bar i.o{background:var(--ok)}.bar i.x{background:var(--bad)}
+.q{font:600 clamp(19px,2.2vw,23px)/1.42 "Golos Text",system-ui,sans-serif;margin:0}
+.sub{margin:4px 0 18px;color:var(--mute);font-size:15px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:60px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-size:17px;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:14px;font-weight:600;color:var(--mute)}
+.opt .tx{overflow-x:auto;overflow-y:hidden;padding-block:4px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt.ok .k{background:var(--ok);color:var(--bg)}.opt.bad .k{background:var(--bad);color:var(--bg)}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.lhs{flex:none;font-size:19px}
+#ans{flex:1 1 240px;min-height:54px;padding:10px 14px;font:17px/1.3 var(--mono);border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+#ans:focus{border-color:var(--acc)}
+#ans[readonly]{background:var(--soft)}
+.pv{min-height:52px;margin-top:10px;padding:8px 14px;border-radius:12px;background:var(--soft);font-size:18px;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center}
+.pv.err{color:var(--bad);font-size:15px}
+.ph{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;display:inline-flex;gap:7px;align-items:center;font-size:16px}
+.chip:hover{border-color:var(--acc)}
+.chip code{font-size:14px;color:var(--mute)}
+.fb{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--soft);font-size:16px}
+.fb b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb a{display:inline-block;margin-top:8px;font-weight:600}
+.fm{display:block;font-size:18px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+.grp{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.res{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.big{font:600 clamp(56px,9vw,88px)/1 var(--hd);color:var(--acc)}
+.big small{font-size:.3em;color:var(--mute)}
+.res p{margin:0}.pct{font-weight:600;font-size:20px}
+.mh{margin:30px 0 6px;font-size:19px}
+.mis{list-style:none;padding:0;margin:0}
+.mis li{padding:14px 0;border-top:1px solid var(--line)}
+.mis p{margin:6px 0;overflow-x:auto;overflow-y:hidden}.mq{font-weight:600}.me{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;margin-right:6px}
+.tag.o{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.tag.x{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.side{display:grid;gap:14px;align-content:start}
+.sh{font-size:20px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{font-size:15px;color:var(--mute);margin-bottom:6px;padding:0}
+.chk{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:16px;line-height:1.3}
+.chk:has(input:checked){border-color:var(--acc)}
+.chk input{width:20px;height:20px;accent-color:var(--acc);margin:0;flex:none}
+.chk span{flex:1}.chk small{color:var(--mute);font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{min-height:44px;display:grid;place-items:center;cursor:pointer;font-weight:600;border-left:1px solid var(--line)}
+.seg label:first-of-type{border-left:0}
+.seg input:checked+label{background:var(--acc);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--acc);outline-offset:-3px}
+.sum{margin:0;font-size:15px;color:var(--mute)}.sum b{color:var(--ink)}
+.st{display:grid;gap:6px;font-size:15px;margin-top:10px}
+.sl{display:flex;justify-content:space-between;gap:8px}
+.sb{height:8px;border-radius:4px;background:var(--soft);display:flex;overflow:hidden}
+.sb .o{background:var(--ok)}.sb .x{background:var(--bad)}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.kb{border-top:1px solid var(--line);padding-top:24px}
+.rules{margin:12px 0 20px;padding-left:1.2em;font-size:16px;max-width:75ch}
+.rules li{margin:5px 0}
+.rules code,.hint code{background:var(--soft);padding:1px 6px;border-radius:5px}
+.kbt{display:grid;gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.kr{display:grid;grid-template-columns:44px 84px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+.kr:first-child,.kr.h{color:var(--mute)}
+.kr.h{font-size:14px;border-top:0}
+.kr code{font-size:15px;font-weight:600}
+</style>
+<main id="v-test" class="band">
+<div class="wrap tv">
+<section id="card" class="card" aria-live="polite"><p class="q">Загружаю вопросы…</p></section>
+<section id="kb" class="kb" hidden>
+<h2 class="sh">Как вводить формулы</h2>
+<ul class="rules">
+<li>Умножение — <code>*</code> или пробел: <code>2*pi*c</code>, <code>sigma T^4</code>. Известные обозначения можно писать слитно: <code>hc</code> поймётся как <code>h*c</code>, <code>2mT</code> — как <code>2*m*T</code>.</li>
+<li>Деление — <code>/</code>, группировка — круглые скобки: <code>h/(m*c)</code>. Предпросмотр под полем показывает, как тест понял запись.</li>
+<li>Степень — <code>^</code>: <code>T^4</code>; корень четвёртой степени — <code>(x)^(1/4)</code>.</li>
+<li>Функции: <code>sqrt(x)</code>, <code>exp(x)</code>, <code>sin(x)</code>, <code>cos(x)</code>, <code>tg(x)</code>, <code>ctg(x)</code>.</li>
+<li><code>e</code> — заряд электрона, а не экспонента: $e^x$ пишите как <code>exp(x)</code>.</li>
+<li>Дробные числа — через запятую или точку: <code>13,6</code>. Греческие буквы можно вводить и самими символами: λ, σ, ε, ħ.</li>
+</ul>
+<div id="kbt" class="kbt"></div>
+</section>
+<aside class="side">
+<h2 class="sh">Настройки теста</h2>
+<fieldset id="topics"><legend>Темы</legend>
+<label class="chk"><input type="checkbox" id="tp-t7" value="t7"><span>Тепловое излучение</span><small data-n="t7"></small></label>
+<label class="chk"><input type="checkbox" id="tp-t8" value="t8"><span>Фотоэффект, давление света</span><small data-n="t8"></small></label>
+<label class="chk"><input type="checkbox" id="tp-t9" value="t9"><span>Комптон и рентген</span><small data-n="t9"></small></label>
+<label class="chk"><input type="checkbox" id="tp-t10" value="t10"><span>Атом водорода по Бору</span><small data-n="t10"></small></label>
+<label class="chk"><input type="checkbox" id="tp-t11" value="t11"><span>Волновые свойства частиц</span><small data-n="t11"></small></label>
+</fieldset>
+<fieldset><legend>Вопросов в тесте</legend>
+<div class="seg"><input type="radio" name="cnt" id="c10" value="10"><label for="c10">10</label><input type="radio" name="cnt" id="c20" value="20"><label for="c20">20</label><input type="radio" name="cnt" id="c30" value="30"><label for="c30">30</label><input type="radio" name="cnt" id="call" value="all"><label for="call">Все</label></div>
+</fieldset>
+<button class="btn pri" id="new">Новый тест</button>
+<p class="hint" id="hint-c">Клавиши 1–4 выбирают ответ, стрелки ← → листают вопросы.</p>
+<p class="hint" id="hint-w" hidden>Enter — проверить, ещё раз Enter — следующий вопрос. Кнопки под полем вставляют обозначения; полная таблица — под тестом.</p>
+<h2 class="sh" style="margin-top:14px">Ход теста</h2>
+<div id="stat"></div>
+</aside>
+</div>
+</main>
+
+<style>
+.tn{display:flex;gap:8px;padding-block:12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.tn a{padding:0 16px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+@media(min-width:900px){.tn{position:sticky;top:0;z-index:5}}
+.th:nth-of-type(even){background:var(--soft)}
+.th h2{font-size:clamp(26px,3.4vw,38px)}
+.lead{color:var(--mute);max-width:72ch;margin:14px 0 4px}
+.row{display:grid;gap:4px 36px;padding:18px 0;border-top:1px solid var(--line)}
+@media(min-width:760px){.row{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+.row h3{margin:0 0 4px;font-size:18px}
+.row p{margin:0;color:var(--mute);font-size:16px}
+.row .pr{margin-top:6px;font-size:14px;color:var(--acc);font-weight:500}
+.f{font-size:18px}
+.figs{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:22px 0 18px}
+figure{margin:0}
+figcaption{font-size:15px;color:var(--mute);margin-top:8px;max-width:60ch}
+.sv{width:100%;max-width:460px;height:auto;display:block;overflow:visible}
+.chart{width:100%;height:260px;display:block}
+.ax{font-size:13px;fill:var(--mute);font-family:"Golos Text",system-ui,sans-serif}
+.tl{font-size:14px;font-weight:600;font-family:"Golos Text",system-ui,sans-serif}
+.axl{stroke:var(--mute);stroke-width:1.5}
+.lvl{stroke:var(--mute);stroke-width:1.5}
+.dash{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:4 4}
+.wall{stroke:var(--ink);stroke-width:3}
+.cvA{fill:none;stroke:var(--acc);stroke-width:2.5}.cvR{fill:none;stroke:var(--c4);stroke-width:2.5}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.ft{font-size:14px;color:var(--mute)}
+</style>
+<div id="v-theory" hidden>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mute)"/></marker>
+<marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--acc)"/></marker>
+<marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c4)"/></marker>
+<marker id="arO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c5)"/></marker>
+<marker id="arI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+</defs></svg>
+<nav class="tn scroll band" aria-label="Темы теории"><a href="#t7">Тепловое излучение</a><a href="#t8">Фотоэффект и давление света</a><a href="#t9">Комптон и рентген</a><a href="#t10">Атом водорода</a><a href="#t11">Волны де Бройля</a><a href="#consts">Постоянные</a></nav>
+
+<section id="t7" class="band th"><div class="wrap">
+<h2>Тепловое излучение</h2>
+<p class="lead">Абсолютно чёрное тело (АЧТ) поглощает всё падающее на него излучение. Его излучение описывают энергетическая светимость $R_e$ — мощность с единицы площади по всем длинам волн — и спектральная испускательная способность $r_{\lambda,T}$ — та же мощность в расчёте на единичный интервал длин волн.</p>
+<figure style="margin:22px 0 18px;max-width:780px"><svg id="planck" class="chart" role="img" aria-label="Кривые Планка для 4000, 5000 и 6000 K"></svg>
+<figcaption>Кривые Планка. С нагревом максимум смещается к коротким волнам (закон Вина, пунктир), а площадь под кривой — энергетическая светимость — растёт как $T^4$.</figcaption></figure>
+<div class="row"><div><h3>Светимость и спектральная плотность</h3><p>Светимость — площадь под кривой Планка.</p><p class="pr">Задача 7.13</p></div><div class="f">$$R_e=\int_0^\infty r_{\lambda,T}\,d\lambda=\int_0^\infty r_{\omega,T}\,d\omega$$</div></div>
+<div class="row"><div><h3>Закон Стефана–Больцмана</h3><p>Если температура меняется в $k$ раз, светимость меняется в $k^4$ раз: в 7.1 светимость упала в 16 раз, значит температура — в 2 раза.</p><p class="pr">Задачи 7.1, 7.5, 7.7–7.9, 7.12</p></div><div class="f">$$R_e=\sigma T^4,\qquad \sigma=5{,}67\cdot10^{-8}\ \text{Вт/(м}^2\text{К}^4)$$</div></div>
+<div class="row"><div><h3>Мощность излучения поверхности</h3><p>Окошко печи 8 см² при 1200 K излучает около 94 Вт.</p><p class="pr">Задачи 7.3, 7.6, 7.7, 7.9</p></div><div class="f">$$P=R_eS=\sigma T^4S$$</div></div>
+<div class="row"><div><h3>Закон смещения Вина</h3><p>Нагрев сдвигает максимум к коротким волнам. Солнце (5300 K) — 547 нм, человек (около 310 K) — 9,4 мкм, инфракрасный диапазон.</p><p class="pr">Задачи 7.2, 7.4–7.6, 7.8–7.11</p></div><div class="f">$$\lambda_{max}=\frac{b}{T},\qquad b=2{,}90\cdot10^{-3}\ \text{м}\cdot\text{К}$$</div></div>
+<div class="row"><div><h3>Оба закона вместе</h3><p>Когда дана $\lambda_{max}$, а спрашивают светимость или мощность. При остывании (7.10) $\lambda_2=\lambda_1+\Delta\lambda$, затем $T_2=b/\lambda_2$.</p><p class="pr">Задачи 7.5, 7.6, 7.8–7.10</p></div><div class="f">$$R_e=\sigma\left(\frac{b}{\lambda_{max}}\right)^4,\qquad \frac{P_2}{P_1}=\left(\frac{\lambda_{max,1}}{\lambda_{max,2}}\right)^4$$</div></div>
+<div class="row"><div><h3>Тепловое равновесие</h3><p>Поглощаемая мощность равна излучаемой. Тонкая пластинка получает поток $C$ одной стороной, а излучает обеими: $T\approx333$ K. Если учесть излучение только одной стороны, $T=\sqrt[4]{C/\sigma}\approx396$ K.</p><p class="pr">Задача 7.12</p></div><div class="f">$$CS=2\sigma T^4S\;\Rightarrow\;T=\sqrt[4]{\frac{C}{2\sigma}}$$</div></div>
+<div class="row"><div><h3>Формула Планка</h3><p>Спектральная испускательная способность АЧТ по круговой частоте; $k$ — постоянная Больцмана.</p><p class="pr">Задача 7.13</p></div><div class="f">$$r_{\omega,T}=\frac{\hbar\omega^3}{4\pi^2c^2}\,\frac{1}{e^{\hbar\omega/kT}-1}$$</div></div>
+<div class="row"><div><h3>Переход от $\omega$ к $\lambda$</h3><p>В соответствующих интервалах энергия одна и та же: $r_\lambda d\lambda=r_\omega|d\omega|$, где $\omega=2\pi c/\lambda$.</p><p class="pr">Задача 7.13</p></div><div class="f">$$r_{\lambda,T}=\frac{2\pi c}{\lambda^2}\,r_{\omega,T}=\frac{2\pi hc^2}{\lambda^5}\,\frac{1}{e^{hc/\lambda kT}-1}$$</div></div>
+</div></section>
+
+<section id="t8" class="band th"><div class="wrap">
+<h2>Фотоэффект, давление света, фотоны</h2>
+<p class="lead">Свет ведёт себя как поток фотонов, каждый несёт энергию и импульс. При фотоэффекте один фотон отдаёт всю энергию одному электрону; при поглощении или отражении фотоны передают поверхности импульс — это и есть давление света.</p>
+<div class="figs">
+<figure><svg viewBox="0 0 320 196" class="sv" role="img" aria-label="Вольт-амперные характеристики при разных световых потоках">
+<line x1="14" y1="160" x2="312" y2="160" class="axl" marker-end="url(#ar)"/><line x1="200" y1="184" x2="200" y2="12" class="axl" marker-end="url(#ar)"/>
+<text x="208" y="22" class="ax">I</text><text x="308" y="182" class="ax" text-anchor="end">U</text>
+<path d="M110 160C150 158 172 60 230 47S290 44 306 44" class="cvA"/><path d="M110 160C150 159 172 104 230 98S290 96 306 96" class="cvR"/>
+<text x="300" y="34" class="tl" text-anchor="end" style="fill:var(--acc)">Φ₂</text><text x="300" y="86" class="tl" text-anchor="end" style="fill:var(--c4)">Φ₁</text>
+<line x1="110" y1="154" x2="110" y2="166" class="axl"/><text x="110" y="182" text-anchor="middle" class="ax">−Uз</text>
+</svg><figcaption>а) Φ₂ > Φ₁, длина волны одна: растёт ток насыщения, запирающее напряжение то же.</figcaption></figure>
+<figure><svg viewBox="0 0 320 196" class="sv" role="img" aria-label="Вольт-амперные характеристики при разных длинах волн">
+<line x1="14" y1="160" x2="312" y2="160" class="axl" marker-end="url(#ar)"/><line x1="200" y1="184" x2="200" y2="12" class="axl" marker-end="url(#ar)"/>
+<text x="208" y="22" class="ax">I</text><text x="308" y="182" class="ax" text-anchor="end">U</text>
+<path d="M140 160C165 158 185 62 235 52S290 50 306 50" class="cvA"/><path d="M80 160C125 159 165 104 230 98S290 96 306 96" class="cvR"/>
+<text x="300" y="40" class="tl" text-anchor="end" style="fill:var(--acc)">λ₂</text><text x="300" y="86" class="tl" text-anchor="end" style="fill:var(--c4)">λ₁</text>
+<line x1="80" y1="154" x2="80" y2="166" class="axl"/><text x="80" y="182" text-anchor="middle" class="ax">−Uз₁</text>
+<line x1="140" y1="154" x2="140" y2="166" class="axl"/><text x="140" y="182" text-anchor="middle" class="ax">−Uз₂</text>
+</svg><figcaption>б) Равная интенсивность, λ₂ > λ₁: у коротковолнового света больше запирающее напряжение; у света λ₂ больше фотонов, поэтому выше ток насыщения.</figcaption></figure>
+</div>
+<div class="row"><div><h3>Энергия, импульс и масса фотона</h3><p>Масса покоя фотона равна нулю, $m$ — эквивалентная масса. Удобно: $\varepsilon\,[\text{эВ}]\approx1240/\lambda\,[\text{нм}]$.</p><p class="pr">Задачи 8.8, 8.9, 8.12</p></div><div class="f">$$\varepsilon=h\nu=\frac{hc}{\lambda},\qquad p=\frac{h}{\lambda}=\frac{\varepsilon}{c},\qquad m=\frac{\varepsilon}{c^2}$$</div></div>
+<div class="row"><div><h3>Уравнение Эйнштейна</h3><p>Энергия фотона идёт на работу выхода и кинетическую энергию самого быстрого электрона.</p><p class="pr">Задачи 8.3–8.5, 8.7, 8.10</p></div><div class="f">$$h\nu=A_{\text{вых}}+\frac{mv_{max}^2}{2}$$</div></div>
+<div class="row"><div><h3>Красная граница</h3><p>При $\lambda>\lambda_{\text{кр}}$ фотоэффекта нет при любой интенсивности. Для 500 нм $A_{\text{вых}}\approx2{,}48$ эВ.</p><p class="pr">Задача 8.1</p></div><div class="f">$$\nu_0=\frac{A_{\text{вых}}}{h},\qquad \lambda_{\text{кр}}=\frac{hc}{A_{\text{вых}}}$$</div></div>
+<div class="row"><div><h3>Задерживающее напряжение</h3><p>Один и тот же свет на двух катодах: $h\nu=A_1+eU_{\text{з}1}=A_2+eU_{\text{з}2}$. Уединённый шарик заряжается до потенциала $\varphi_{max}=U_{\text{з}}$.</p><p class="pr">Задачи 8.3–8.5, 8.7</p></div><div class="f">$$eU_{\text{з}}=\frac{mv_{max}^2}{2}=h\nu-A_{\text{вых}}$$</div></div>
+<div class="row"><div><h3>Законы фотоэффекта</h3><p>Ток насыщения пропорционален световому потоку (закон Столетова). Максимальная энергия фотоэлектронов от интенсивности не зависит и растёт с частотой.</p><p class="pr">Задача 8.2</p></div><div class="f">$$I_{\text{нас}}\propto\Phi,\qquad U_{\text{з}}\ \text{зависит только от}\ \nu$$</div></div>
+<div class="row"><div><h3>Импульс вылетевшего электрона</h3><p>Поверхность получает импульс отдачи, равный импульсу электрона; импульс фотона мал.</p><p class="pr">Задача 8.10</p></div><div class="f">$$p=\sqrt{2mT},\qquad T=h\nu-A_{\text{вых}}$$</div></div>
+<div class="row"><div><h3>Давление света</h3><p>$I$ — плотность потока энергии, Вт/м²; $\rho$ — коэффициент отражения: 0 для чёрной поверхности, 1 для зеркала.</p><p class="pr">Задачи 8.11, 8.13</p></div><div class="f">$$p=\frac{I}{c}\,(1+\rho)$$</div></div>
+<div class="row"><div><h3>Давление через число фотонов</h3><p>$N$ — число фотонов, падающих за 1 с на площадь $S$; каждый поглощённый фотон передаёт импульс $h/\lambda$.</p><p class="pr">Задача 8.12</p></div><div class="f">$$p=\frac{N}{S}\,\frac{h}{\lambda}\,(1+\rho)$$</div></div>
+<div class="row"><div><h3>Импульс, переданный поверхности</h3><p>За время $t$ при плотности потока $\Phi$; у идеального зеркала множитель 2.</p><p class="pr">Задача 8.14</p></div><div class="f">$$\Delta p=\frac{\Phi S t}{c}\,(1+\rho)$$</div></div>
+</div></section>
+
+<section id="t9" class="band th"><div class="wrap">
+<h2>Эффект Комптона и рентген</h2>
+<p class="lead">Рентгеновский фотон, рассеиваясь на свободном электроне, теряет часть энергии, и его длина волны растёт. Это упругое столкновение двух частиц: выполняются законы сохранения энергии и импульса. Отдельная тема — коротковолновая граница тормозного рентгеновского спектра.</p>
+<div class="figs">
+<figure><svg viewBox="0 0 320 196" class="sv" role="img" aria-label="Схема комптоновского рассеяния">
+<line x1="20" y1="110" x2="140" y2="110" style="stroke:var(--acc);stroke-width:2" marker-end="url(#arA)"/>
+<line x1="158" y1="110" x2="306" y2="110" class="dash"/>
+<line x1="156" y1="103" x2="226" y2="20" style="stroke:var(--acc);stroke-width:2" marker-end="url(#arA)"/>
+<line x1="157" y1="115" x2="232" y2="167" style="stroke:var(--ink);stroke-width:2" marker-end="url(#arI)"/>
+<circle cx="150" cy="110" r="6" style="fill:var(--ink)"/>
+<path d="M190 110A40 40 0 0 0 175.7 79.4" class="dash" style="stroke-dasharray:none"/>
+<path d="M200 110A50 50 0 0 1 191 138.7" class="dash" style="stroke-dasharray:none"/>
+<text x="196" y="96" class="tl" style="fill:var(--ink)">θ</text><text x="206" y="134" class="tl" style="fill:var(--ink)">φ</text>
+<text x="22" y="98" class="ax">ε = hc/λ</text><text x="232" y="34" class="ax">ε′ = hc/λ′</text><text x="238" y="182" class="ax">электрон</text>
+</svg><figcaption>Фотон рассеивается на угол θ, электрон отдачи вылетает под углом φ к направлению падающего фотона.</figcaption></figure>
+</div>
+<div class="row"><div><h3>Формула Комптона</h3><p>$\lambda_C=h/(m_ec)=2{,}43$ пм — комптоновская длина волны электрона. Сдвиг не зависит от $\lambda$ и вещества и максимален при $\theta=180^\circ$: $2\lambda_C$. Для ядра $m$ — масса ядра.</p><p class="pr">Задачи 9.1–9.4</p></div><div class="f">$$\Delta\lambda=\lambda'-\lambda=\frac{h}{mc}(1-\cos\theta)=2\lambda_C\sin^2\frac{\theta}{2}$$</div></div>
+<div class="row"><div><h3>Законы сохранения</h3><p>Кинетическая энергия электрона отдачи $T=\varepsilon-\varepsilon'$. Для электрона нужна релятивистская связь $E_e^2=(p_ec)^2+(mc^2)^2$.</p><p class="pr">Задачи 9.4–9.8</p></div><div class="f">$$\varepsilon+mc^2=\varepsilon'+E_e,\qquad \vec p=\vec p^{\,\prime}+\vec p_e$$</div></div>
+<div class="row"><div><h3>Формула Комптона через энергии</h3><p>$mc^2=0{,}511$ МэВ — энергия покоя электрона.</p><p class="pr">Задачи 9.5, 9.6</p></div><div class="f">$$\varepsilon'=\frac{\varepsilon}{1+\dfrac{\varepsilon}{mc^2}(1-\cos\theta)}$$</div></div>
+<div class="row"><div><h3>Наибольшая энергия электрона отдачи</h3><p>При рассеянии фотона назад, $\theta=180^\circ$; $w$ — доля энергии фотона, доставшаяся электрону.</p><p class="pr">Задачи 9.5, 9.8</p></div><div class="f">$$T_{max}=\frac{2\varepsilon^2}{mc^2+2\varepsilon},\qquad w=\frac{2\varepsilon/mc^2}{1+2\varepsilon/mc^2}$$</div></div>
+<div class="row"><div><h3>Угол отдачи электрона</h3><p>Следует из закона сохранения импульса. При $\theta=90^\circ$ и $\varphi=30^\circ$ получается $\varepsilon\approx0{,}37$ МэВ.</p><p class="pr">Задача 9.7</p></div><div class="f">$$\operatorname{ctg}\varphi=\left(1+\frac{\varepsilon}{mc^2}\right)\operatorname{tg}\frac{\theta}{2}$$</div></div>
+<div class="row"><div><h3>Коротковолновая граница тормозного спектра</h3><p>Вся энергия электрона переходит в один квант. Удобно: $\lambda_{min}\,[\text{пм}]\approx1240/U\,[\text{кВ}]$. По $\lambda_{min}$ и $U$ можно найти постоянную Планка $h=eU\lambda_{min}/c$.</p><p class="pr">Задачи 9.8–9.11, 11.8</p></div><div class="f">$$eU=\frac{hc}{\lambda_{min}},\qquad \lambda_{min}=\frac{hc}{eU}$$</div></div>
+<div class="row"><div><h3>Спектр при разных энергиях электронов</h3><p>Сплошной спектр обрывается на $\varepsilon_{max}=eU$. Если энергия электронов вдвое больше, граница по энергии вдвое дальше, по длине волны — вдвое ближе к нулю, интенсивность выше.</p><p class="pr">Задача 9.11</p></div><div class="f">$$\varepsilon_{max}=eU,\qquad \lambda_{min}\propto\frac{1}{U}$$</div></div>
+</div></section>
+
+<section id="t10" class="band th"><div class="wrap">
+<h2>Атом водорода по Бору</h2>
+<p class="lead">Электрон движется по стационарным круговым орбитам и не излучает; фотон рождается только при переходе между орбитами. Теория описывает водород и водородоподобные ионы ($\text{He}^+$, $\text{Li}^{++}$) с зарядом ядра $Ze$.</p>
+<div class="figs">
+<figure><svg viewBox="0 0 340 286" class="sv" role="img" aria-label="Уровни энергии атома водорода и спектральные серии">
+<text x="330" y="14" class="ax" text-anchor="end">E, эВ</text>
+<line x1="56" y1="28" x2="284" y2="28" class="lvl"/><line x1="56" y1="56" x2="284" y2="56" class="lvl"/><line x1="56" y1="74" x2="284" y2="74" class="lvl"/><line x1="56" y1="102" x2="284" y2="102" class="lvl"/><line x1="56" y1="150" x2="284" y2="150" class="lvl"/><line x1="56" y1="250" x2="284" y2="250" class="lvl"/>
+<text x="48" y="32" class="ax" text-anchor="end">n = ∞</text><text x="48" y="60" class="ax" text-anchor="end">n = 5</text><text x="48" y="78" class="ax" text-anchor="end">n = 4</text><text x="48" y="106" class="ax" text-anchor="end">n = 3</text><text x="48" y="154" class="ax" text-anchor="end">n = 2</text><text x="48" y="254" class="ax" text-anchor="end">n = 1</text>
+<text x="330" y="32" class="ax" text-anchor="end">0</text><text x="330" y="60" class="ax" text-anchor="end">−0,54</text><text x="330" y="78" class="ax" text-anchor="end">−0,85</text><text x="330" y="106" class="ax" text-anchor="end">−1,51</text><text x="330" y="154" class="ax" text-anchor="end">−3,40</text><text x="330" y="254" class="ax" text-anchor="end">−13,6</text>
+<g style="stroke:var(--acc);stroke-width:2"><line x1="76" y1="150" x2="76" y2="247" marker-end="url(#arA)"/><line x1="88" y1="102" x2="88" y2="247" marker-end="url(#arA)"/><line x1="100" y1="74" x2="100" y2="247" marker-end="url(#arA)"/><line x1="112" y1="28" x2="112" y2="247" marker-end="url(#arA)"/></g>
+<g style="stroke:var(--c4);stroke-width:2"><line x1="146" y1="102" x2="146" y2="147" marker-end="url(#arR)"/><line x1="158" y1="74" x2="158" y2="147" marker-end="url(#arR)"/><line x1="170" y1="56" x2="170" y2="147" marker-end="url(#arR)"/><line x1="182" y1="28" x2="182" y2="147" marker-end="url(#arR)"/></g>
+<g style="stroke:var(--c5);stroke-width:2"><line x1="224" y1="74" x2="224" y2="99" marker-end="url(#arO)"/><line x1="236" y1="56" x2="236" y2="99" marker-end="url(#arO)"/><line x1="248" y1="28" x2="248" y2="99" marker-end="url(#arO)"/></g>
+<text x="94" y="274" class="tl" text-anchor="middle" style="fill:var(--acc)">Лайман</text><text x="164" y="172" class="tl" text-anchor="middle" style="fill:var(--c4)">Бальмер</text><text x="236" y="124" class="tl" text-anchor="middle" style="fill:var(--c5)">Пашен</text>
+</svg><figcaption>Уровни энергии водорода $E_n=-13{,}6/n^2$ эВ (масштаб условный) и переходы трёх серий.</figcaption></figure>
+</div>
+<div class="row"><div><h3>Постулаты Бора</h3><p>Момент импульса на стационарной орбите кратен $\hbar$; при переходе излучается или поглощается один фотон.</p><p class="pr">Задачи 10.1–10.12</p></div><div class="f">$$mv_nr_n=n\hbar,\qquad h\nu=E_n-E_m$$</div></div>
+<div class="row"><div><h3>Второй закон Ньютона на орбите</h3><p>Кулоновская сила — центростремительная. Вместе с правилом квантования даёт радиусы, скорости и энергии.</p><p class="pr">Задачи 10.1–10.3</p></div><div class="f">$$\frac{mv^2}{r}=\frac{Ze^2}{4\pi\varepsilon_0r^2}$$</div></div>
+<div class="row"><div><h3>Радиус орбиты</h3><p>$a_0$ — боровский радиус. На второй орбите $r=4a_0\approx212$ пм.</p><p class="pr">Задачи 10.2, 10.9</p></div><div class="f">$$r_n=\frac{4\pi\varepsilon_0\hbar^2}{me^2}\,\frac{n^2}{Z}=a_0\frac{n^2}{Z},\qquad a_0=52{,}9\ \text{пм}$$</div></div>
+<div class="row"><div><h3>Скорость электрона</h3><p>На второй орбите $v_2\approx1{,}09\cdot10^6$ м/с.</p><p class="pr">Задачи 10.1, 10.2</p></div><div class="f">$$v_n=\frac{Ze^2}{4\pi\varepsilon_0\hbar\,n}=v_1\frac{Z}{n},\qquad v_1=2{,}19\cdot10^6\ \text{м/с}$$</div></div>
+<div class="row"><div><h3>Энергия электрона</h3><p>Кинетическая энергия $T=-E_n$, потенциальная $\Pi=2E_n$. На первой орбите: $T=13{,}6$ эВ, $\Pi=-27{,}2$ эВ, $E=-13{,}6$ эВ.</p><p class="pr">Задачи 10.3, 10.4</p></div><div class="f">$$E_n=-\frac{me^4}{8\varepsilon_0^2h^2}\,\frac{Z^2}{n^2}=-13{,}6\ \text{эВ}\cdot\frac{Z^2}{n^2}$$</div></div>
+<div class="row"><div><h3>Обобщённая формула Бальмера</h3><p>$m=1$ — серия Лаймана (УФ), $m=2$ — Бальмера (видимая), $m=3$ — Пашена (ИК). Самая длинная волна серии — переход $m+1\to m$, самая короткая — $\infty\to m$.</p><p class="pr">Задачи 10.4–10.6, 10.10, 10.12</p></div><div class="f">$$\frac{1}{\lambda}=RZ^2\left(\frac{1}{m^2}-\frac{1}{n^2}\right),\qquad R=1{,}097\cdot10^7\ \text{м}^{-1}$$</div></div>
+<div class="row"><div><h3>Число спектральных линий</h3><p>Все возможные переходы вниз с уровня $n$: три линии означают $n=3$.</p><p class="pr">Задача 10.6</p></div><div class="f">$$N=\frac{n(n-1)}{2}$$</div></div>
+<div class="row"><div><h3>Ионизация</h3><p>$\text{He}^+$: 54,4 эВ, $\text{Li}^{++}$: 122,4 эВ. Избыток энергии фотона над $E_i$ уносит электрон.</p><p class="pr">Задачи 10.7, 10.8, 10.12</p></div><div class="f">$$E_i=13{,}6\ \text{эВ}\cdot Z^2,\qquad U_i=\frac{E_i}{e},\qquad \frac{mv^2}{2}=\varepsilon-E_i$$</div></div>
+<div class="row"><div><h3>Отдача атома</h3><p>Закон сохранения импульса при испускании фотона; $M$ — масса атома.</p><p class="pr">Задача 10.11</p></div><div class="f">$$Mv=\frac{h}{\lambda}=\frac{\varepsilon}{c}$$</div></div>
+</div></section>
+
+<section id="t11" class="band th"><div class="wrap">
+<h2>Волновые свойства частиц</h2>
+<p class="lead">Каждой частице с импульсом $p$ соответствует волна де Бройля. Волновые свойства объясняют дифракцию электронов на кристаллах, ограничивают точность одновременного измерения координаты и импульса и приводят к квантованию энергии частицы в ограниченной области.</p>
+<div class="figs">
+<figure><svg viewBox="0 0 320 196" class="sv" role="img" aria-label="Плотность вероятности частицы в потенциальной яме">
+<path id="psiA" style="fill:color-mix(in srgb,var(--acc) 22%,transparent)"/><path id="psiC" class="cvA"/>
+<line x1="40" y1="14" x2="40" y2="160" class="wall"/><line x1="280" y1="14" x2="280" y2="160" class="wall"/>
+<line x1="40" y1="160" x2="280" y2="160" class="axl"/><line x1="120" y1="160" x2="120" y2="40" class="dash"/>
+<text x="40" y="180" text-anchor="middle" class="ax">0</text><text x="120" y="180" text-anchor="middle" class="ax">l/3</text><text x="280" y="180" text-anchor="middle" class="ax">l</text>
+<text x="168" y="34" class="tl" style="fill:var(--acc)">|ψ₁|²</text><text x="48" y="66" class="ax">W ≈ 0,195</text>
+</svg><figcaption>Основное состояние в бесконечно глубокой яме: вероятность найти частицу в левой трети меньше 1/3, потому что у стенок $|\psi|^2$ мала.</figcaption></figure>
+</div>
+<div class="row"><div><h3>Формула де Бройля</h3><p>Электрон со скоростью $10^6$ м/с: $\lambda\approx0{,}73$ нм; протон с той же скоростью: $\approx0{,}40$ пм.</p><p class="pr">Задачи 11.1–11.9</p></div><div class="f">$$\lambda=\frac{h}{p}=\frac{2\pi\hbar}{p}$$</div></div>
+<div class="row"><div><h3>Нерелятивистский случай</h3><p>Для электрона $\lambda\approx1{,}23/\sqrt{U}$ нм ($U$ в вольтах), то есть $\lambda\propto1/\sqrt U$. При равных скоростях $\lambda\propto1/m$, при равных энергиях $\lambda\propto1/\sqrt m$.</p><p class="pr">Задачи 11.1–11.5, 11.8</p></div><div class="f">$$p=mv=\sqrt{2mT},\quad T=eU\;\Rightarrow\;\lambda=\frac{h}{\sqrt{2meU}}$$</div></div>
+<div class="row"><div><h3>Релятивистский случай</h3><p>Нужен, когда $T$ сравнима с $mc^2$ (для электрона 0,511 МэВ), например при $U=510$ кВ: $\lambda\approx1{,}4$ пм.</p><p class="pr">Задачи 11.1, 11.7</p></div><div class="f">$$p=\frac{mv}{\sqrt{1-v^2/c^2}}=\frac{1}{c}\sqrt{T(T+2mc^2)}$$</div></div>
+<div class="row"><div><h3>Комптоновская длина волны</h3><p>Если $\lambda=\lambda_C$, то $p=mc$ и $v=c/\sqrt2\approx2{,}12\cdot10^8$ м/с.</p><p class="pr">Задача 11.7</p></div><div class="f">$$\lambda_C=\frac{h}{mc}$$</div></div>
+<div class="row"><div><h3>Орбита Бора как стоячая волна</h3><p>На орбите укладывается целое число волн — то же правило $mvr=n\hbar$. Для $n=2$: $\lambda=4\pi a_0\approx0{,}67$ нм.</p><p class="pr">Задача 11.6</p></div><div class="f">$$2\pi r_n=n\lambda$$</div></div>
+<div class="row"><div><h3>Формула Вульфа–Брэггов</h3><p>$\theta$ — угол скольжения между пучком и поверхностью кристалла, $d$ — расстояние между атомными плоскостями, $k$ — порядок максимума.</p><p class="pr">Задача 11.9</p></div><div class="f">$$2d\sin\theta=k\lambda$$</div></div>
+<div class="row"><div><h3>Соотношения неопределённостей</h3><p>Для оценок берут $\Delta p\approx p$, $\Delta x\approx$ размер области, $\Delta t\approx\tau$. В части учебников справа стоит $h$ или $\hbar/2$ — на порядок оценки это не влияет.</p><p class="pr">Задачи 11.10–11.12</p></div><div class="f">$$\Delta x\,\Delta p_x\ge\hbar,\qquad \Delta E\,\Delta t\ge\hbar$$</div></div>
+<div class="row"><div><h3>Естественная ширина линии</h3><p>Время жизни возбуждённого состояния ограничивает точность его энергии. Для 600 нм и $10^{-8}$ с: $\Delta\lambda\approx2\cdot10^{-14}$ м.</p><p class="pr">Задача 11.12</p></div><div class="f">$$\Delta E\approx\frac{\hbar}{\tau},\qquad \Delta\lambda=\frac{\lambda^2}{hc}\,\Delta E=\frac{\lambda^2}{2\pi c\tau}$$</div></div>
+<div class="row"><div><h3>Смысл волновой функции</h3><p>$|\psi|^2$ — плотность вероятности. Вероятность найти частицу на отрезке — интеграл $|\psi|^2$ по этому отрезку.</p><p class="pr">Задача 11.13</p></div><div class="f">$$dW=|\psi|^2dx,\qquad \int_{-\infty}^{\infty}|\psi|^2dx=1$$</div></div>
+<div class="row"><div><h3>Стационарное уравнение Шрёдингера</h3><p>Одномерный случай; $U$ — потенциальная энергия, $E$ — полная.</p><p class="pr">Задачи 11.13, 11.14</p></div><div class="f">$$\frac{d^2\psi}{dx^2}+\frac{2m}{\hbar^2}(E-U)\psi=0$$</div></div>
+<div class="row"><div><h3>Бесконечно глубокая яма</h3><p>Для $n=1$ в левой трети: $W=\frac{2}{l}\int_0^{l/3}\sin^2\frac{\pi x}{l}\,dx=\frac13-\frac{\sqrt3}{4\pi}\approx0{,}195$.</p><p class="pr">Задача 11.13</p></div><div class="f">$$\psi_n=\sqrt{\frac{2}{l}}\sin\frac{\pi nx}{l},\qquad E_n=\frac{\pi^2\hbar^2n^2}{2ml^2}$$</div></div>
+<div class="row"><div><h3>Свободная частица</h3><p>При $U=0$ граничных условий нет, $k$ — любое, значит энергия принимает любые значения $E\ge0$: спектр непрерывный.</p><p class="pr">Задача 11.14</p></div><div class="f">$$\psi=Ae^{ikx},\qquad k=\frac{\sqrt{2mE}}{\hbar},\qquad E=\frac{\hbar^2k^2}{2m}$$</div></div>
+</div></section>
+
+<section id="consts" class="band th"><div class="wrap">
+<h2>Постоянные</h2>
+<p class="lead">Значения округлены до трёх значащих цифр — так обычно считают в задачах.</p>
+<div class="scroll" style="margin-top:16px"><table>
+<thead><tr><th>Величина</th><th>Обозначение</th><th>Значение</th></tr></thead>
+<tbody>
+<tr><td>Постоянная Планка</td><td>$h$, $\hbar=h/2\pi$</td><td>$6{,}63\cdot10^{-34}$ Дж·с; $1{,}05\cdot10^{-34}$ Дж·с</td></tr>
+<tr><td>Скорость света</td><td>$c$</td><td>$3{,}00\cdot10^{8}$ м/с</td></tr>
+<tr><td>Элементарный заряд</td><td>$e$</td><td>$1{,}60\cdot10^{-19}$ Кл; 1 эВ = $1{,}60\cdot10^{-19}$ Дж</td></tr>
+<tr><td>Масса электрона</td><td>$m_e$, $m_ec^2$</td><td>$9{,}11\cdot10^{-31}$ кг; 0,511 МэВ</td></tr>
+<tr><td>Масса протона (≈ атома водорода)</td><td>$m_p$</td><td>$1{,}67\cdot10^{-27}$ кг</td></tr>
+<tr><td>Масса α-частицы (ядра гелия)</td><td>$m_\alpha$</td><td>$6{,}64\cdot10^{-27}$ кг</td></tr>
+<tr><td>Постоянная Стефана–Больцмана</td><td>$\sigma$</td><td>$5{,}67\cdot10^{-8}$ Вт/(м²·К⁴)</td></tr>
+<tr><td>Постоянная Вина</td><td>$b$</td><td>$2{,}90\cdot10^{-3}$ м·К</td></tr>
+<tr><td>Постоянная Больцмана</td><td>$k$</td><td>$1{,}38\cdot10^{-23}$ Дж/К</td></tr>
+<tr><td>Электрическая постоянная</td><td>$\varepsilon_0$</td><td>$8{,}85\cdot10^{-12}$ Ф/м</td></tr>
+<tr><td>Постоянная Ридберга</td><td>$R$, $R'=Rc$</td><td>$1{,}097\cdot10^{7}$ м⁻¹; $3{,}29\cdot10^{15}$ с⁻¹</td></tr>
+<tr><td>Боровский радиус</td><td>$a_0$</td><td>52,9 пм</td></tr>
+<tr><td>Энергия ионизации водорода</td><td>$E_i$</td><td>13,6 эВ</td></tr>
+<tr><td>Комптоновская длина волны электрона</td><td>$\lambda_C$</td><td>2,43 пм</td></tr>
+<tr><td>Удобное произведение</td><td>$hc$</td><td>≈ 1240 эВ·нм</td></tr>
+</tbody></table></div>
+<p class="ft" style="margin-top:28px">Составлено по задачам домашнего задания №2, темы 7–11. Домашнее задание №2′ (атомное ядро и ядерные реакции) не включено.</p>
+</div></section>
+</div>
+
+<script type="text/plain" id="bank">
+## t7 | Тепловое излучение | sigma T S b lmax C h hbar c k lambda omega pi
+? Закон Стефана–Больцмана
++ R_e=\sigma T^4
+- R_e=\sigma T^2
+- R_e=\dfrac{\sigma}{T^4}
+- R_e=bT^4
+= Энергетическая светимость АЧТ пропорциональна четвёртой степени термодинамической температуры; $\sigma=5{,}67\cdot10^{-8}$ Вт/(м²·К⁴).
+> R_e | sigma*T^4
+
+? Мощность излучения поверхности площадью $S$
++ P=\sigma T^4S
+- P=\dfrac{\sigma T^4}{S}
+- P=\sigma TS
+- P=\sigma T^2S
+= Мощность — энергетическая светимость, умноженная на площадь излучающей поверхности.
+> P | sigma*T^4*S
+
+? Закон смещения Вина
++ \lambda_{max}=\dfrac{b}{T}
+- \lambda_{max}=bT
+- \lambda_{max}=\dfrac{b}{T^4}
+- \lambda_{max}=\dfrac{\sigma}{T}
+= Длина волны максимума спектральной испускательной способности обратно пропорциональна температуре; $b=2{,}90\cdot10^{-3}$ м·К.
+> \lambda_{max} | b/T
+
+? Связь энергетической светимости со спектральной испускательной способностью
++ R_e=\displaystyle\int_0^\infty r_{\lambda,T}\,d\lambda
+- R_e=\displaystyle\int_0^\infty \lambda\,r_{\lambda,T}\,d\lambda
+- R_e=\dfrac{dr_{\lambda,T}}{d\lambda}
+- R_e=r_{\lambda,T}\,\lambda_{max}
+= Светимость — излучение, просуммированное по всем длинам волн, то есть площадь под кривой $r_{\lambda,T}$.
+
+? Энергетическая светимость через $\lambda_{max}$ (законы Стефана–Больцмана и Вина вместе)
++ R_e=\sigma\left(\dfrac{b}{\lambda_{max}}\right)^4
+- R_e=\sigma\left(\dfrac{\lambda_{max}}{b}\right)^4
+- R_e=\sigma b\lambda_{max}^4
+- R_e=\dfrac{\sigma b}{\lambda_{max}}
+= Из закона Вина $T=b/\lambda_{max}$; подставляем в $R_e=\sigma T^4$.
+> R_e | sigma*(b/lmax)^4
+
+? Температура тонкой пластинки, которая поглощает поток $C$ одной стороной, а излучает обеими
++ T=\sqrt[4]{\dfrac{C}{2\sigma}}
+- T=\sqrt[4]{\dfrac{2C}{\sigma}}
+- T=\sqrt{\dfrac{C}{2\sigma}}
+- T=\dfrac{C}{2\sigma}
+= Тепловое равновесие: поглощаемая мощность $CS$ равна мощности, излучаемой с двух сторон, $2\sigma T^4S$.
+> T | (C/(2*sigma))^(1/4)
+
+? Формула Планка через круговую частоту
++ r_{\omega,T}=\dfrac{\hbar\omega^3}{4\pi^2c^2}\,\dfrac{1}{e^{\hbar\omega/kT}-1}
+- r_{\omega,T}=\dfrac{\hbar\omega^3}{4\pi^2c^2}\,\dfrac{1}{e^{\hbar\omega/kT}+1}
+- r_{\omega,T}=\dfrac{\hbar\omega^2}{4\pi^2c^2}\,\dfrac{1}{e^{\hbar\omega/kT}-1}
+- r_{\omega,T}=\dfrac{\omega^2kT}{4\pi^2c^2}
+= В знаменателе $e^{\hbar\omega/kT}-1$. Последний вариант — классическая формула Рэлея–Джинса, она верна только при малых частотах.
+> r_{\omega,T} | hbar*omega^3/(4*pi^2*c^2)/(exp(hbar*omega/(k*T))-1)
+
+? Переход от $r_{\omega,T}$ к $r_{\lambda,T}$
++ r_{\lambda,T}=\dfrac{2\pi c}{\lambda^2}\,r_{\omega,T}
+- r_{\lambda,T}=\dfrac{\lambda^2}{2\pi c}\,r_{\omega,T}
+- r_{\lambda,T}=\dfrac{2\pi c}{\lambda}\,r_{\omega,T}
+- r_{\lambda,T}=r_{\omega,T}
+= Энергия в соответствующих интервалах одна: $r_\lambda d\lambda=r_\omega|d\omega|$, а $\omega=2\pi c/\lambda$, поэтому $|d\omega/d\lambda|=2\pi c/\lambda^2$.
+
+? Формула Планка через длину волны
++ r_{\lambda,T}=\dfrac{2\pi hc^2}{\lambda^5}\,\dfrac{1}{e^{hc/\lambda kT}-1}
+- r_{\lambda,T}=\dfrac{2\pi hc^2}{\lambda^5}\,\dfrac{1}{e^{hc/\lambda kT}+1}
+- r_{\lambda,T}=\dfrac{2\pi ckT}{\lambda^4}
+- r_{\lambda,T}=\dfrac{2\pi hc^2}{\lambda^3}\,\dfrac{1}{e^{hc/\lambda kT}-1}
+= Получается из формулы для $r_{\omega,T}$ умножением на $2\pi c/\lambda^2$. $2\pi ckT/\lambda^4$ — формула Рэлея–Джинса.
+> r_{\lambda,T} | 2*pi*h*c^2/lambda^5/(exp(h*c/(lambda*k*T))-1)
+
+## t8 | Фотоэффект, давление света | h c lambda nu eps A m v e U T I rho N S t Phi
+? Энергия фотона через длину волны
++ \varepsilon=\dfrac{hc}{\lambda}
+- \varepsilon=\dfrac{h\lambda}{c}
+- \varepsilon=\dfrac{h}{\lambda}
+- \varepsilon=\dfrac{hc^2}{\lambda}
+= $\varepsilon=h\nu=\hbar\omega$, а $\nu=c/\lambda$. Выражение $h/\lambda$ — это импульс фотона.
+> \varepsilon | h*c/lambda
+& nu=c/lambda; omega=2*pi*c/lambda
+
+? Импульс фотона
++ p=\dfrac{h}{\lambda}
+- p=\dfrac{h}{c\lambda}
+- p=\dfrac{hc}{\lambda}
+- p=h\lambda
+= $p=h/\lambda=\varepsilon/c$.
+> p | h/lambda
+& nu=c/lambda; eps=h*c/lambda
+
+? Эквивалентная масса фотона
++ m=\dfrac{h}{c\lambda}
+- m=\dfrac{h}{\lambda}
+- m=\dfrac{hc}{\lambda}
+- m=\dfrac{h\lambda}{c^2}
+= $m=\varepsilon/c^2$. Масса покоя фотона равна нулю, это масса, эквивалентная его энергии.
+> m | h/(c*lambda)
+& nu=c/lambda; eps=h*c/lambda
+
+? Уравнение Эйнштейна для внешнего фотоэффекта
++ h\nu=A_{\text{вых}}+\dfrac{mv_{max}^2}{2}
+- h\nu=A_{\text{вых}}-\dfrac{mv_{max}^2}{2}
+- h\nu+A_{\text{вых}}=\dfrac{mv_{max}^2}{2}
+- \dfrac{h}{\lambda}=A_{\text{вых}}+\dfrac{mv_{max}^2}{2}
+= Энергия фотона идёт на работу выхода и на кинетическую энергию самого быстрого электрона.
+> h\nu | A+m*v^2/2
+& T=m*v^2/2
+
+? Красная граница фотоэффекта
++ \lambda_{\text{кр}}=\dfrac{hc}{A_{\text{вых}}}
+- \lambda_{\text{кр}}=\dfrac{A_{\text{вых}}}{hc}
+- \lambda_{\text{кр}}=\dfrac{h}{A_{\text{вых}}}
+- \lambda_{\text{кр}}=\dfrac{hc}{2A_{\text{вых}}}
+= На красной границе кинетическая энергия электронов равна нулю: $hc/\lambda_{\text{кр}}=A_{\text{вых}}$; граничная частота $\nu_0=A_{\text{вых}}/h$.
+> \lambda_{\text{кр}} | h*c/A
+
+? Задерживающее напряжение
++ eU_{\text{з}}=h\nu-A_{\text{вых}}
+- eU_{\text{з}}=h\nu+A_{\text{вых}}
+- eU_{\text{з}}=A_{\text{вых}}
+- U_{\text{з}}=e\,(h\nu-A_{\text{вых}})
+= Поле останавливает самые быстрые электроны: $eU_{\text{з}}=mv_{max}^2/2=h\nu-A_{\text{вых}}$.
+> U_{\text{з}} | (h*nu-A)/e
+& lambda=c/nu; eps=h*nu; T=h*nu-A
+
+? Закон Столетова для тока насыщения
++ I_{\text{нас}}\propto\Phi
+- I_{\text{нас}}\propto\nu
+- I_{\text{нас}}\propto\dfrac{1}{\Phi}
+- I_{\text{нас}}\propto\lambda
+= Ток насыщения пропорционален световому потоку; от частоты света зависит только максимальная энергия фотоэлектронов.
+
+? Импульс частицы через кинетическую энергию (нерелятивистски)
++ p=\sqrt{2mT}
+- p=\sqrt{mT}
+- p=2mT
+- p=\sqrt{\dfrac{2T}{m}}
+= Из $T=p^2/(2m)$. Выражение $\sqrt{2T/m}$ — это скорость.
+> p | sqrt(2*m*T)
+
+? Давление света при нормальном падении
++ p=\dfrac{I}{c}\,(1+\rho)
+- p=\dfrac{I}{c}\,(1-\rho)
+- p=Ic\,(1+\rho)
+- p=\dfrac{I}{c^2}\,(1+\rho)
+= $I$ — плотность потока энергии, $\rho$ — коэффициент отражения: 0 для чёрной поверхности, 1 для зеркала.
+> p | I/c*(1+rho)
+
+? Давление света через число фотонов
++ p=\dfrac{N}{S}\,\dfrac{h}{\lambda}\,(1+\rho)
+- p=\dfrac{N}{S}\,\dfrac{hc}{\lambda}\,(1+\rho)
+- p=NS\,\dfrac{h}{\lambda}\,(1+\rho)
+- p=\dfrac{N}{S}\,\dfrac{h}{\lambda}\,(1-\rho)
+= $N$ — число фотонов, падающих за 1 с на площадь $S$. Поглощённый фотон передаёт импульс $h/\lambda$, отражённый — вдвое больше.
+> p | N/S*h/lambda*(1+rho)
+
+? Импульс, переданный светом поверхности за время $t$
++ \Delta p=\dfrac{\Phi St}{c}\,(1+\rho)
+- \Delta p=\Phi Stc\,(1+\rho)
+- \Delta p=\dfrac{\Phi S}{ct}\,(1+\rho)
+- \Delta p=\dfrac{\Phi St}{c}\,(1-\rho)
+= $\Phi$ — поверхностная плотность потока излучения. Для идеального зеркала $\rho=1$, и множитель равен 2.
+> \Delta p | Phi*S*t/c*(1+rho)
+
+## t9 | Комптон и рентген | h m c theta eps eps' lambda lambda' e U lC
+? Формула Комптона
++ \Delta\lambda=\dfrac{h}{mc}(1-\cos\theta)
+- \Delta\lambda=\dfrac{h}{mc}(1+\cos\theta)
+- \Delta\lambda=\dfrac{h}{mc}\sin\theta
+- \Delta\lambda=\dfrac{mc}{h}(1-\cos\theta)
+= $\theta$ — угол рассеяния, $h/(mc)$ — комптоновская длина волны частицы, на которой рассеивается фотон (для электрона 2,43 пм).
+> \Delta\lambda | h/(m*c)*(1-cos(theta))
+& lC=h/(m*c)
+
+? Формула Комптона через половинный угол
++ \Delta\lambda=2\lambda_C\sin^2\dfrac{\theta}{2}
+- \Delta\lambda=\lambda_C\sin^2\dfrac{\theta}{2}
+- \Delta\lambda=2\lambda_C\sin\dfrac{\theta}{2}
+- \Delta\lambda=2\lambda_C\cos^2\dfrac{\theta}{2}
+= Так как $1-\cos\theta=2\sin^2(\theta/2)$. Сдвиг максимален при $\theta=180^\circ$ и равен $2\lambda_C$.
+
+? Закон сохранения энергии при комптоновском рассеянии
++ \varepsilon+mc^2=\varepsilon'+E_e
+- \varepsilon=\varepsilon'+mc^2+E_e
+- \varepsilon+E_e=\varepsilon'+mc^2
+- \varepsilon-mc^2=\varepsilon'+E_e
+= До столкновения — энергия фотона и энергия покоя электрона, после — энергия рассеянного фотона и полная энергия электрона отдачи $E_e$.
+> E_e | eps+m*c^2-eps'
+
+? Закон сохранения импульса при комптоновском рассеянии
++ \vec p=\vec p^{\,\prime}+\vec p_e
+- \vec p+\vec p_e=\vec p^{\,\prime}
+- p=p'+p_e
+- \vec p=\vec p^{\,\prime}-\vec p_e
+= Импульс падающего фотона равен векторной сумме импульсов рассеянного фотона и электрона отдачи; складывать модули нельзя.
+
+? Кинетическая энергия электрона отдачи
++ T=\dfrac{hc}{\lambda}-\dfrac{hc}{\lambda'}
+- T=\dfrac{hc}{\lambda}+\dfrac{hc}{\lambda'}
+- T=\dfrac{hc}{\lambda'-\lambda}
+- T=\dfrac{hc}{\lambda'}-\dfrac{hc}{\lambda}
+= $T=\varepsilon-\varepsilon'$: электрон получает разность энергий падающего и рассеянного фотонов.
+> T | h*c/lambda-h*c/lambda'
+& eps=h*c/lambda; eps'=h*c/lambda'
+
+? Энергия рассеянного фотона
++ \varepsilon'=\dfrac{\varepsilon}{1+\dfrac{\varepsilon}{mc^2}(1-\cos\theta)}
+- \varepsilon'=\varepsilon\left(1+\dfrac{\varepsilon}{mc^2}(1-\cos\theta)\right)
+- \varepsilon'=\varepsilon-mc^2(1-\cos\theta)
+- \varepsilon'=\dfrac{\varepsilon}{1-\dfrac{\varepsilon}{mc^2}(1-\cos\theta)}
+= Формула Комптона, записанная через энергии $\varepsilon=hc/\lambda$; $mc^2=0{,}511$ МэВ.
+> \varepsilon' | eps/(1+eps/(m*c^2)*(1-cos(theta)))
+
+? Наибольшая кинетическая энергия электрона отдачи
++ T_{max}=\dfrac{2\varepsilon^2}{mc^2+2\varepsilon}
+- T_{max}=\dfrac{\varepsilon^2}{mc^2+\varepsilon}
+- T_{max}=\dfrac{2\varepsilon^2}{mc^2}
+- T_{max}=\varepsilon
+= Достигается при рассеянии фотона назад, $\theta=180^\circ$.
+> T_{max} | 2*eps^2/(m*c^2+2*eps)
+
+? Доля энергии фотона, переданная электрону при $\theta=180^\circ$
++ w=\dfrac{2\varepsilon/mc^2}{1+2\varepsilon/mc^2}
+- w=\dfrac{2\varepsilon}{mc^2}
+- w=\dfrac{1}{1+2\varepsilon/mc^2}
+- w=\dfrac{\varepsilon/mc^2}{1+\varepsilon/mc^2}
+= $w=T_{max}/\varepsilon=1-\varepsilon'/\varepsilon$. Выражение $1/(1+2\varepsilon/mc^2)$ — доля, оставшаяся у фотона.
+> w | (2*eps/(m*c^2))/(1+2*eps/(m*c^2))
+
+? Связь угла отдачи электрона $\varphi$ с углом рассеяния фотона $\theta$
++ \operatorname{ctg}\varphi=\left(1+\dfrac{\varepsilon}{mc^2}\right)\operatorname{tg}\dfrac{\theta}{2}
+- \operatorname{tg}\varphi=\left(1+\dfrac{\varepsilon}{mc^2}\right)\operatorname{tg}\dfrac{\theta}{2}
+- \operatorname{ctg}\varphi=\left(1-\dfrac{\varepsilon}{mc^2}\right)\operatorname{tg}\dfrac{\theta}{2}
+- \operatorname{ctg}\varphi=\left(1+\dfrac{\varepsilon}{mc^2}\right)\operatorname{tg}\theta
+= Следует из законов сохранения энергии и импульса; оба угла отсчитываются от направления падающего фотона.
+> \operatorname{ctg}\varphi | (1+eps/(m*c^2))*tg(theta/2)
+
+? Коротковолновая граница тормозного рентгеновского спектра
++ \lambda_{min}=\dfrac{hc}{eU}
+- \lambda_{min}=\dfrac{eU}{hc}
+- \lambda_{min}=\dfrac{h}{\sqrt{2meU}}
+- \lambda_{min}=\dfrac{hc}{2eU}
+= Вся энергия электрона $eU$ переходит в один квант. $h/\sqrt{2meU}$ — длина волны де Бройля самого электрона.
+> \lambda_{min} | h*c/(e*U)
+
+## t10 | Атом водорода по Бору | m v r n h hbar Z e eps0 pi E En Em R Ei eps M lambda a0
+? Правило квантования орбит (первый постулат Бора)
++ mv_nr_n=n\hbar
+- mv_nr_n=nh
+- mv_n^2r_n=n\hbar
+- mv_nr_n=\dfrac{\hbar}{n}
+= Момент импульса электрона на стационарной орбите кратен $\hbar=h/2\pi$; $n=1,2,3,\dots$
+> mv_nr_n | n*hbar
+
+? Правило частот (второй постулат Бора)
++ h\nu=E_n-E_m
+- h\nu=E_n+E_m
+- \hbar\nu=E_n-E_m
+- h\nu=E_n
+= При переходе с уровня $n$ на уровень $m$ излучается один фотон с энергией, равной разности энергий уровней; через круговую частоту $\hbar\omega=E_n-E_m$.
+> \nu | (En-Em)/h
+
+? Второй закон Ньютона для электрона на орбите
++ \dfrac{mv^2}{r}=\dfrac{Ze^2}{4\pi\varepsilon_0r^2}
+- \dfrac{mv^2}{r}=\dfrac{Ze^2}{4\pi\varepsilon_0r}
+- \dfrac{mv^2}{r}=\dfrac{Ze}{4\pi\varepsilon_0r^2}
+- \dfrac{mv}{r}=\dfrac{Ze^2}{4\pi\varepsilon_0r^2}
+= Кулоновская сила притяжения к ядру сообщает электрону центростремительное ускорение.
+> \dfrac{mv^2}{r} | Z*e^2/(4*pi*eps0*r^2)
+
+? Радиус $n$-й орбиты
++ r_n=\dfrac{4\pi\varepsilon_0\hbar^2}{me^2}\cdot\dfrac{n^2}{Z}
+- r_n=\dfrac{4\pi\varepsilon_0\hbar^2}{me^2}\cdot\dfrac{n}{Z}
+- r_n=\dfrac{4\pi\varepsilon_0\hbar^2}{me^2}\cdot\dfrac{Z}{n^2}
+- r_n=\dfrac{4\pi\varepsilon_0\hbar}{me^2}\cdot\dfrac{n^2}{Z}
+= Первый множитель — боровский радиус $a_0=52{,}9$ пм, так что $r_n=a_0n^2/Z$.
+> r_n | 4*pi*eps0*hbar^2/(m*e^2)*n^2/Z
+& a0=4*pi*eps0*hbar^2/(m*e^2)
+
+? Скорость электрона на $n$-й орбите
++ v_n=\dfrac{Ze^2}{4\pi\varepsilon_0\hbar n}
+- v_n=\dfrac{Ze^2n}{4\pi\varepsilon_0\hbar}
+- v_n=\dfrac{Ze^2}{4\pi\varepsilon_0\hbar n^2}
+- v_n=\dfrac{4\pi\varepsilon_0\hbar}{Ze^2n}
+= Скорость убывает как $1/n$; для водорода $v_1\approx2{,}19\cdot10^6$ м/с.
+> v_n | Z*e^2/(4*pi*eps0*hbar*n)
+
+? Энергия электрона на $n$-м уровне (общая формула)
++ E_n=-\dfrac{me^4}{8\varepsilon_0^2h^2}\cdot\dfrac{Z^2}{n^2}
+- E_n=\dfrac{me^4}{8\varepsilon_0^2h^2}\cdot\dfrac{Z^2}{n^2}
+- E_n=-\dfrac{me^4}{8\varepsilon_0^2h^2}\cdot\dfrac{Z}{n}
+- E_n=-\dfrac{me^2}{8\varepsilon_0h^2}\cdot\dfrac{Z^2}{n^2}
+= Знак «минус» означает, что электрон связан с ядром. Для водорода множитель равен 13,6 эВ.
+> E_n | -m*e^4/(8*eps0^2*h^2)*Z^2/n^2
+
+? Энергия уровня в электронвольтах
++ E_n=-13{,}6\ \text{эВ}\cdot\dfrac{Z^2}{n^2}
+- E_n=-13{,}6\ \text{эВ}\cdot\dfrac{Z}{n}
+- E_n=-13{,}6\ \text{эВ}\cdot Z^2n^2
+- E_n=+13{,}6\ \text{эВ}\cdot\dfrac{Z^2}{n^2}
+= 13,6 эВ — энергия ионизации атома водорода из основного состояния.
+> E_n\ [\text{эВ}] | -13.6*Z^2/n^2
+
+? Кинетическая $T$ и потенциальная $\Pi$ энергии электрона через полную энергию $E$
++ T=-E,\quad\Pi=2E
+- T=E,\quad\Pi=-2E
+- T=2E,\quad\Pi=-E
+- T=-2E,\quad\Pi=E
+= В кулоновском поле $\Pi=-2T$, поэтому $E=T+\Pi=-T$.
+> \Pi | 2*E
+& T=-E
+
+? Обобщённая формула Бальмера
++ \dfrac{1}{\lambda}=RZ^2\left(\dfrac{1}{m^2}-\dfrac{1}{n^2}\right)
+- \dfrac{1}{\lambda}=RZ^2\left(\dfrac{1}{n^2}-\dfrac{1}{m^2}\right)
+- \lambda=RZ^2\left(\dfrac{1}{m^2}-\dfrac{1}{n^2}\right)
+- \dfrac{1}{\lambda}=RZ\left(\dfrac{1}{m}-\dfrac{1}{n}\right)
+= $n>m$; $m$ — номер нижнего уровня, он задаёт серию (1 — Лаймана, 2 — Бальмера, 3 — Пашена); $R=1{,}097\cdot10^7$ м⁻¹.
+> \dfrac{1}{\lambda} | R*Z^2*(1/m^2-1/n^2)
+
+? Число спектральных линий при переходах вниз с уровня $n$
++ N=\dfrac{n(n-1)}{2}
+- N=\dfrac{n(n+1)}{2}
+- N=n-1
+- N=n^2
+= Каждая пара уровней из $n$ возможных даёт одну линию.
+> N | n*(n-1)/2
+
+? Энергия ионизации водородоподобного иона
++ E_i=13{,}6\ \text{эВ}\cdot Z^2
+- E_i=13{,}6\ \text{эВ}\cdot Z
+- E_i=\dfrac{13{,}6\ \text{эВ}}{Z^2}
+- E_i=13{,}6\ \text{эВ}\cdot Z^3
+= Энергия, которую нужно сообщить электрону на уровне $n=1$, чтобы он стал свободным: $E_i=-E_1$.
+> E_i\ [\text{эВ}] | 13.6*Z^2
+
+? Потенциал ионизации
++ U_i=\dfrac{E_i}{e}
+- U_i=eE_i
+- U_i=\dfrac{E_i}{e^2}
+- U_i=\dfrac{e}{E_i}
+= Разность потенциалов, пройдя которую электрон набирает энергию ионизации; в вольтах численно равен $E_i$ в электронвольтах.
+> U_i | Ei/e
+
+? Кинетическая энергия электрона, выбитого фотоном из атома
++ \dfrac{mv^2}{2}=\varepsilon-E_i
+- \dfrac{mv^2}{2}=\varepsilon+E_i
+- \dfrac{mv^2}{2}=\varepsilon
+- \dfrac{mv^2}{2}=E_i-\varepsilon
+= Часть энергии фотона уходит на ионизацию, остаток уносит электрон.
+> \dfrac{mv^2}{2} | eps-Ei
+
+? Скорость отдачи атома массой $M$, испустившего фотон
++ v=\dfrac{h}{M\lambda}
+- v=\dfrac{hc}{M\lambda}
+- v=\sqrt{\dfrac{2hc}{M\lambda}}
+- v=\dfrac{M\lambda}{h}
+= Закон сохранения импульса: $Mv=h/\lambda=\varepsilon/c$.
+> v | h/(M*lambda)
+& eps=h*c/lambda; nu=c/lambda
+
+## t11 | Волновые свойства частиц | h hbar p m T e U v c lambda pi r n d theta dx dt tau E psi l x k
+? Формула де Бройля
++ \lambda=\dfrac{h}{p}
+- \lambda=\dfrac{p}{h}
+- \lambda=\dfrac{h}{mc}
+- \lambda=hp
+= Любой частице с импульсом $p$ соответствует волна. $h/(mc)$ — комптоновская длина волны, она от скорости не зависит.
+> \lambda | h/p
+
+? Длина волны де Бройля через кинетическую энергию (нерелятивистски)
++ \lambda=\dfrac{h}{\sqrt{2mT}}
+- \lambda=\dfrac{h}{2mT}
+- \lambda=\dfrac{h}{\sqrt{mT}}
+- \lambda=\dfrac{hc}{T}
+= Импульс $p=\sqrt{2mT}$ при $T\ll mc^2$.
+> \lambda | h/sqrt(2*m*T)
+
+? Длина волны де Бройля частицы, прошедшей ускоряющую разность потенциалов $U$
++ \lambda=\dfrac{h}{\sqrt{2meU}}
+- \lambda=\dfrac{hc}{eU}
+- \lambda=\dfrac{h}{2meU}
+- \lambda=\dfrac{h}{meU}
+= Кинетическая энергия $T=eU$. Для электрона $\lambda\approx1{,}23/\sqrt U$ нм. $hc/(eU)$ — граница рентгеновского спектра, а не длина волны электрона.
+> \lambda | h/sqrt(2*m*e*U)
+
+? Релятивистский импульс через скорость
++ p=\dfrac{mv}{\sqrt{1-v^2/c^2}}
+- p=mv\sqrt{1-v^2/c^2}
+- p=\dfrac{mv}{1-v^2/c^2}
+- p=\dfrac{mc}{\sqrt{1-v^2/c^2}}
+= $m$ — масса покоя. При $v\ll c$ переходит в $p=mv$.
+> p | m*v/sqrt(1-v^2/c^2)
+
+? Релятивистский импульс через кинетическую энергию
++ p=\dfrac{1}{c}\sqrt{T(T+2mc^2)}
+- p=\dfrac{1}{c}\sqrt{T(T+mc^2)}
+- p=\dfrac{1}{c}\sqrt{T^2-m^2c^4}
+- p=\dfrac{1}{c}\sqrt{2T\,mc^2}
+= Нужна, когда $T$ сравнима с $mc^2$; при $T\ll mc^2$ переходит в $\sqrt{2mT}$.
+> p | sqrt(T*(T+2*m*c^2))/c
+
+? Комптоновская длина волны частицы
++ \lambda_C=\dfrac{h}{mc}
+- \lambda_C=\dfrac{h}{mv}
+- \lambda_C=\dfrac{mc}{h}
+- \lambda_C=\dfrac{h}{mc^2}
+= Для электрона 2,43 пм. Длина волны де Бройля равна ей, когда $p=mc$.
+> \lambda_C | h/(m*c)
+
+? Боровская орбита как стоячая волна де Бройля
++ 2\pi r_n=n\lambda
+- 2\pi r_n=\dfrac{\lambda}{n}
+- \pi r_n=n\lambda
+- 2\pi r_n=n^2\lambda
+= На длине орбиты укладывается целое число волн; это то же условие, что $mvr=n\hbar$.
+> \lambda | 2*pi*r/n
+
+? Формула Вульфа–Брэггов
++ 2d\sin\theta=k\lambda
+- d\sin\theta=k\lambda
+- 2d\cos\theta=k\lambda
+- 2d\sin\theta=(2k+1)\dfrac{\lambda}{2}
+= $\theta$ — угол скольжения между пучком и поверхностью кристалла, $d$ — расстояние между атомными плоскостями, $k$ — порядок максимума.
+> k\lambda | 2*d*sin(theta)
+
+? Соотношение неопределённостей для координаты и импульса
++ \Delta x\,\Delta p_x\ge\hbar
+- \Delta x\,\Delta p_x\le\hbar
+- \Delta x\,\Delta v_x\ge\hbar
+- \dfrac{\Delta x}{\Delta p_x}\ge\hbar
+= Координату и импульс нельзя одновременно знать сколь угодно точно. В части учебников справа стоит $h$ или $\hbar/2$ — для оценок порядка величины это несущественно.
+> \Delta p_x\ge | hbar/dx
+
+? Соотношение неопределённостей для энергии и времени
++ \Delta E\,\Delta t\ge\hbar
+- \Delta E\,\Delta t\le\hbar
+- \dfrac{\Delta E}{\Delta t}\ge\hbar
+- \Delta E\,\Delta x\ge\hbar
+= $\Delta t$ — время жизни состояния: чем оно короче, тем менее определена энергия.
+> \Delta E\ge | hbar/dt
+
+? Естественная ширина спектральной линии
++ \Delta\lambda=\dfrac{\lambda^2}{2\pi c\tau}
+- \Delta\lambda=\dfrac{2\pi c\tau}{\lambda^2}
+- \Delta\lambda=\dfrac{\lambda}{2\pi c\tau}
+- \Delta\lambda=\dfrac{\lambda^2\tau}{2\pi c}
+= Из $\Delta E\approx\hbar/\tau$ и $\Delta\lambda=\lambda^2\Delta E/(hc)$; $\tau$ — время жизни возбуждённого состояния.
+> \Delta\lambda | lambda^2/(2*pi*c*tau)
+
+? Вероятность найти частицу в интервале $dx$
++ dW=|\psi|^2dx
+- dW=|\psi|\,dx
+- dW=\psi\,dx
+- dW=\dfrac{|\psi|^2}{dx}
+= $|\psi|^2$ — плотность вероятности; вероятность на отрезке — интеграл от неё по этому отрезку.
+
+? Условие нормировки волновой функции
++ \displaystyle\int_{-\infty}^{\infty}|\psi|^2dx=1
+- \displaystyle\int_{-\infty}^{\infty}\psi\,dx=1
+- \displaystyle\int_{-\infty}^{\infty}|\psi|^2dx=0
+- |\psi|^2=1
+= Частица где-то обязательно находится: полная вероятность равна единице.
+
+? Стационарное уравнение Шрёдингера (одномерное)
++ \dfrac{d^2\psi}{dx^2}+\dfrac{2m}{\hbar^2}(E-U)\psi=0
+- \dfrac{d^2\psi}{dx^2}+\dfrac{2m}{\hbar^2}(U-E)\psi=0
+- \dfrac{d^2\psi}{dx^2}+\dfrac{2m}{\hbar}(E-U)\psi=0
+- \dfrac{d\psi}{dx}+\dfrac{2m}{\hbar^2}(E-U)\psi=0
+= $E$ — полная энергия частицы, $U$ — потенциальная.
+> \dfrac{d^2\psi}{dx^2} | -2*m/hbar^2*(E-U)*psi
+
+? Волновая функция частицы в бесконечно глубокой яме шириной $l$
++ \psi_n=\sqrt{\dfrac{2}{l}}\sin\dfrac{\pi nx}{l}
+- \psi_n=\sqrt{\dfrac{2}{l}}\cos\dfrac{\pi nx}{l}
+- \psi_n=\dfrac{2}{l}\sin\dfrac{\pi nx}{l}
+- \psi_n=\sqrt{\dfrac{2}{l}}\sin\dfrac{nx}{l}
+= Стенки при $x=0$ и $x=l$, на обеих $\psi=0$ — поэтому синус; множитель $\sqrt{2/l}$ обеспечивает нормировку.
+> \psi_n | sqrt(2/l)*sin(pi*n*x/l)
+
+? Энергия частицы в бесконечно глубокой яме шириной $l$
++ E_n=\dfrac{\pi^2\hbar^2n^2}{2ml^2}
+- E_n=\dfrac{\pi^2\hbar^2n}{2ml^2}
+- E_n=\dfrac{\pi\hbar n^2}{2ml}
+- E_n=\dfrac{\pi^2\hbar^2n^2}{ml^2}
+= Энергия квантуется и растёт как $n^2$. Та же формула через $h$: $E_n=n^2h^2/(8ml^2)$.
+> E_n | pi^2*hbar^2*n^2/(2*m*l^2)
+
+? Энергия свободной частицы через волновое число $k$
++ E=\dfrac{\hbar^2k^2}{2m}
+- E=\dfrac{\hbar k^2}{2m}
+- E=\dfrac{\hbar^2k}{2m}
+- E=\dfrac{\hbar^2k^2}{m}
+= Решение уравнения Шрёдингера при $U=0$ — волна $\psi=Ae^{ikx}$ с любым $k$, поэтому энергия принимает любые значения: спектр непрерывный.
+> E | hbar^2*k^2/(2*m)
+</script>
+<script type="text/plain" id="syms">
+h | h | постоянная Планка |
+hbar | \hbar | постоянная Планка ħ = h/2π | ħ
+c | c | скорость света |
+e | e | элементарный заряд (не экспонента) |
+k | k | постоянная Больцмана; волновое число в теме 11 |
+sigma | \sigma | постоянная Стефана–Больцмана | σ
+b | b | постоянная Вина |
+eps0 | \varepsilon_0 | электрическая постоянная | ε0 epsilon0
+pi | \pi | число π | π
+R | R | постоянная Ридберга |
+m | m | масса частицы; номер нижнего уровня в формуле Бальмера |
+M | M | масса атома |
+T | T | температура; кинетическая энергия |
+S | S | площадь поверхности |
+t | t | время |
+C | C | плотность потока солнечной энергии |
+I | I | плотность потока энергии света |
+Phi | \Phi | поверхностная плотность потока излучения | Φ
+N | N | число фотонов за 1 с |
+rho | \rho | коэффициент отражения | ρ
+A | A | работа выхода |
+U | U | напряжение; потенциальная энергия в теме 11 |
+v | v | скорость |
+p | p | импульс |
+lambda | \lambda | длина волны | λ lam
+lambda' | \lambda' | длина волны рассеянного фотона | λ' lam'
+lmax | \lambda_{max} | длина волны максимума излучения | λmax lambda_max lambdamax
+lmin | \lambda_{min} | коротковолновая граница рентгеновского спектра | λmin lambda_min lambdamin
+lC | \lambda_C | комптоновская длина волны | λC lambdaC lambda_C
+nu | \nu | частота | ν
+omega | \omega | круговая частота | ω
+eps | \varepsilon | энергия фотона | ε epsilon
+eps' | \varepsilon' | энергия рассеянного фотона | ε' epsilon'
+theta | \theta | угол рассеяния; угол скольжения | θ
+phi | \varphi | угол отдачи электрона | φ
+Z | Z | заряд ядра в единицах e |
+n | n | номер орбиты, уровня |
+r | r | радиус орбиты |
+a0 | a_0 | боровский радиус |
+E | E | полная энергия |
+En | E_n | энергия n-го уровня | E_n
+Em | E_m | энергия m-го уровня | E_m
+Ei | E_i | энергия ионизации | E_i
+d | d | расстояние между атомными плоскостями |
+dx | \Delta x | неопределённость координаты | Δx
+dt | \Delta t | неопределённость времени | Δt
+tau | \tau | время жизни возбуждённого состояния | τ
+psi | \psi | волновая функция | ψ
+l | l | ширина потенциальной ямы |
+x | x | координата |
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const MOPT={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:false};
+const math=el=>{if(!window.renderMathInElement)return;try{renderMathInElement(el,MOPT)}catch(e){}};
+const kx=t=>{if(!window.katex)return esc(t);try{return katex.renderToString(t,{throwOnError:false,strict:false})}catch(e){return esc(t)}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
+
+/* ---------- обозначения и разбор формул ---------- */
+const SYM={},ALIAS={};
+for(const raw of $('#syms').textContent.split('\n')){
+ const l=raw.trim();if(!l)continue;
+ const [c,t,m,al]=l.split('|').map(s=>s.trim());
+ SYM[c]={c,tex:t,m};
+ for(const a of (al||'').split(/\s+/).filter(Boolean))ALIAS[a]=c;
+}
+const FNS={sqrt:Math.sqrt,exp:Math.exp,sin:Math.sin,cos:Math.cos,tg:Math.tan,ctg:x=>1/Math.tan(x)};
+const FNA={tan:'tg',cot:'ctg',sqr:'sqrt'};
+const FTX={exp:'\\exp',sin:'\\sin',cos:'\\cos',tg:'\\operatorname{tg}',ctg:'\\operatorname{ctg}'};
+class PErr extends Error{}
+const known=s=>SYM[s]?s:(ALIAS[s]||null);
+function splitId(s){
+ if(!s)return [];
+ for(let j=s.length;j>0;j--){const k=known(s.slice(0,j));if(k){const r=splitId(s.slice(j));if(r)return [k,...r]}}
+ return null;
+}
+function tokenize(src){
+ const s=src.replace(/[−–—]/g,'-').replace(/[·×∙⋅]/g,'*').replace(/[′’`]/g,"'").replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4');
+ const out=[];let i=0;
+ while(i<s.length){
+  const ch=s[i];
+  if(/\s/.test(ch)){i++;continue}
+  if(/[0-9.,]/.test(ch)){
+   let j=i;while(j<s.length&&/[0-9.,]/.test(s[j]))j++;
+   const raw=s.slice(i,j);
+   if((raw.match(/[.,]/g)||[]).length>1||!/\d/.test(raw))throw new PErr(`Не понимаю число «${raw}»`);
+   const norm=raw.replace(',','.');out.push({k:'n',v:parseFloat(norm),s:norm.replace('.',',')});i=j;continue;
+  }
+  if(ch==='√'){out.push({k:'f',n:'sqrt'});i++;continue}
+  if(/[A-Za-z_Α-ωħ]/.test(ch)){
+   let j=i;while(j<s.length&&/[A-Za-z0-9_Α-ωħ]/.test(s[j]))j++;
+   while(s[j]==="'")j++;
+   const name=s.slice(i,j);i=j;
+   const f=FNS[name]?name:FNA[name];
+   if(f){out.push({k:'f',n:f});continue}
+   const parts=splitId(name);
+   if(!parts){
+    const fp=Object.keys(FNS).concat(Object.keys(FNA)).find(x=>name.startsWith(x));
+    throw new PErr(fp?`После ${fp} нужны скобки: ${fp}(…)`:`Неизвестное обозначение «${name}». Все обозначения — в таблице под тестом.`);
+   }
+   for(const p of parts)out.push({k:'v',n:p});
+   continue;
+  }
+  if(ch==='*'&&s[i+1]==='*'){out.push({k:'^'});i+=2;continue}
+  if('+-*/^()'.includes(ch)){out.push({k:ch});i++;continue}
+  if(ch==='['||ch==='{'){out.push({k:'('});i++;continue}
+  if(ch===']'||ch==='}'){out.push({k:')'});i++;continue}
+  throw new PErr(`Лишний знак «${ch}»`);
+ }
+ return out;
+}
+function parse(src){
+ const tk=tokenize(src);let p=0;
+ if(!tk.length)throw new PErr('Введите выражение');
+ const peek=()=>tk[p],next=()=>tk[p++];
+ const atomStart=t=>t&&(t.k==='n'||t.k==='v'||t.k==='f'||t.k==='(');
+ const close=()=>{if(!peek()||peek().k!==')')throw new PErr('Не хватает закрывающей скобки');next()};
+ function expr(){let a=term();while(peek()&&(peek().k==='+'||peek().k==='-')){const op=next().k;a={t:'bin',op,a,b:term()}}return a}
+ function term(){
+  let a=unary();
+  for(;;){
+   const t=peek();
+   if(t&&(t.k==='*'||t.k==='/')){next();a={t:'bin',op:t.k,a,b:unary()}}
+   else if(atomStart(t))a={t:'bin',op:'*',a,b:unary()};
+   else break;
+  }
+  return a;
+ }
+ function unary(){const t=peek();if(t&&(t.k==='-'||t.k==='+')){next();const a=unary();return t.k==='-'?{t:'neg',a}:a}return power()}
+ function power(){const a=atom();if(peek()&&peek().k==='^'){next();return {t:'pow',a,b:unary()}}return a}
+ function atom(){
+  const t=next();
+  if(!t)throw new PErr('Выражение оборвалось — чего-то не хватает в конце');
+  if(t.k==='n')return {t:'num',v:t.v,s:t.s};
+  if(t.k==='v')return {t:'var',n:t.n};
+  if(t.k==='f'){if(!peek()||peek().k!=='(')throw new PErr(`После ${t.n} нужны скобки: ${t.n}(…)`);next();const a=expr();close();return {t:'fn',f:t.n,a}}
+  if(t.k==='('){const a=expr();close();return {t:'par',a}}
+  throw new PErr(t.k===')'?'Лишняя закрывающая скобка':`Знак «${t.k}» стоит не на месте`);
+ }
+ const r=expr();
+ if(p<tk.length)throw new PErr(tk[p].k===')'?'Лишняя закрывающая скобка':'Не понимаю конец выражения');
+ return r;
+}
+function ev(n,E){
+ switch(n.t){
+  case 'num':return n.v;
+  case 'var':return E[n.n];
+  case 'par':return ev(n.a,E);
+  case 'neg':return -ev(n.a,E);
+  case 'pow':return Math.pow(ev(n.a,E),ev(n.b,E));
+  case 'fn':return FNS[n.f](ev(n.a,E));
+  default:{const a=ev(n.a,E),b=ev(n.b,E);return n.op==='+'?a+b:n.op==='-'?a-b:n.op==='*'?a*b:a/b}
+ }
+}
+const strip=n=>n.t==='par'?n.a:n;
+const lead=n=>n.t==='num'||n.t==='neg'?true:(n.t==='bin'||n.t==='pow')?lead(n.a):false;
+function toTex(n){
+ switch(n.t){
+  case 'num':return n.s.replace(',','{,}');
+  case 'var':return '{'+SYM[n.n].tex+'}';
+  case 'par':return '\\left('+toTex(n.a)+'\\right)';
+  case 'neg':return '-'+toTex(n.a);
+  case 'fn':return n.f==='sqrt'?'\\sqrt{'+toTex(n.a)+'}':FTX[n.f]+'\\left('+toTex(n.a)+'\\right)';
+  case 'pow':{let b=toTex(n.a);if(n.a.t==='bin'||n.a.t==='neg'||n.a.t==='pow')b='\\left('+b+'\\right)';return '{'+b+'}^{'+toTex(strip(n.b))+'}'}
+  default:{
+   if(n.op==='/')return '\\dfrac{'+toTex(strip(n.a))+'}{'+toTex(strip(n.b))+'}';
+   if(n.op==='*')return toTex(n.a)+(lead(n.b)?'\\cdot ':'\\,')+toTex(n.b);
+   return toTex(n.a)+n.op+(n.b.t==='neg'?'\\left('+toTex(n.b)+'\\right)':toTex(n.b));
+  }
+ }
+}
+const hasEpow=n=>!!n&&(n.t==='pow'&&n.a.t==='var'&&n.a.n==='e'||['a','b'].some(k=>n[k]&&typeof n[k]==='object'&&hasEpow(n[k])));
+const hasExp=n=>!!n&&(n.t==='fn'&&n.f==='exp'||['a','b'].some(k=>n[k]&&typeof n[k]==='object'&&hasExp(n[k])));
+function env(defs){
+ const E={};
+ for(const k in SYM)E[k]=0.45+Math.random()*1.1;
+ E.pi=Math.PI;E.hbar=E.h/(2*Math.PI);
+ for(const [k,a] of defs)E[k]=ev(a,E);
+ return E;
+}
+const NAMED=[[2,'2'],[3,'3'],[4,'4'],[8,'8'],[16,'16'],[Math.PI,'π'],[2*Math.PI,'2π'],[4*Math.PI,'4π'],[Math.PI**2,'π²'],[4*Math.PI**2,'4π²'],[Math.SQRT2,'√2']];
+const fac=r=>{for(const [v,s] of NAMED)if(Math.abs(r/v-1)<1e-6)return s;return r.toPrecision(3).replace('.',',')};
+function compare(ref,usr,defs){
+ const rs=[];
+ for(let t=0;t<120&&rs.length<12;t++){
+  const E=env(defs),a=ev(ref,E);
+  if(!isFinite(a)||Math.abs(a)<1e-9)continue;
+  const b=ev(usr,E);rs.push(isFinite(b)?b/a:NaN);
+ }
+ if(rs.length<4)return {ok:false,msg:'Не получилось проверить выражение — попробуйте записать его иначе.'};
+ if(rs.every(r=>Math.abs(r-1)<1e-7))return {ok:true};
+ if(hasEpow(usr)&&hasExp(ref))return {ok:false,msg:'Экспоненту запишите как exp(…): буква e здесь — заряд электрона.'};
+ const r0=rs[0];
+ if(isFinite(r0)&&rs.every(r=>isFinite(r)&&Math.abs(r-r0)<1e-6*Math.max(1,Math.abs(r0)))){
+  if(Math.abs(r0+1)<1e-6)return {ok:false,msg:'Не тот знак.'};
+  if(r0<0)return {ok:false,msg:'Не тот знак, и не сходится числовой множитель.'};
+  return {ok:false,msg:r0>1?`Ваше выражение в ${fac(r0)} раза больше верного — проверьте числовые множители.`:`Ваше выражение в ${fac(1/r0)} раза меньше верного — проверьте числовые множители.`};
+ }
+ return {ok:false,msg:'Выражение не совпадает с формулой закона. Проверьте, какие величины в неё входят и в каких степенях.'};
+}
+
+/* ---------- банк вопросов ---------- */
+const TOP=[],IT=[];
+{let t=null,q=null;
+for(const raw of $('#bank').textContent.split('\n')){
+ const l=raw.trim();if(!l)continue;
+ if(l.startsWith('##')){const p=l.slice(2).split('|').map(s=>s.trim());t={key:p[0],name:p[1],chips:(p[2]||'').split(/\s+/).filter(Boolean)};TOP.push(t);continue}
+ const k=l[0],v=l.slice(1).trim();
+ if(k==='?'){q={id:t.key+'-'+(IT.filter(x=>x.t===t.key).length+1),t:t.key,q:v,o:[],a:-1,e:'',w:null};IT.push(q)}
+ else if(k==='+'){q.a=q.o.length;q.o.push(v)}
+ else if(k==='-')q.o.push(v);
+ else if(k==='=')q.e+=(q.e?' ':'')+v;
+ else if(k==='>'){const i=v.lastIndexOf('|');q.w={lhs:v.slice(0,i).trim(),rhs:v.slice(i+1).trim(),defs:[]}}
+ else if(k==='&'&&q.w){for(const d of v.split(';')){const i=d.indexOf('=');if(i>0)q.w.defs.push([d.slice(0,i).trim(),d.slice(i+1).trim()])}}
+}}
+for(const q of IT)if(q.w){
+ try{q.w.ast=parse(q.w.rhs);q.w.defs=q.w.defs.map(([n,x])=>[known(n)||n,parse(x)])}
+ catch(e){console.error('Формула вопроса',q.id,e.message);q.w=null}
+}
+const byId=Object.fromEntries(IT.map(q=>[q.id,q])),tName=Object.fromEntries(TOP.map(t=>[t.key,t.name]));
+const lhsFull=q=>q.w.lhs+(/\\ge\s*$/.test(q.w.lhs)?' ':'=');
+const OPS=['^','*','/','(',')','sqrt()','exp()','sin()','cos()','tg()','ctg()'];
+
+/* ---------- состояние ---------- */
+const KEY='phys-quiz-v2';
+let S=null,mode='c';
+const X=()=>S[mode];
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const avail=t=>IT.filter(q=>q.t===t&&(mode==='c'||q.w));
+const card=$('#card'),stat=$('#stat');
+const has=id=>{const a=X().ans[id];return mode==='c'?a!==undefined:!!(a&&(a.ok||a.shown))};
+const isOk=id=>{const a=X().ans[id];return mode==='c'?a===byId[id].a:!!(a&&a.ok)};
+const toCard=()=>{const r=card.getBoundingClientRect();if(r.top<0)card.scrollIntoView({block:'start'})};
+const focusAns=()=>{const i=$('#ans');if(i&&!i.readOnly&&fine){i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}};
+
+function newTest(ids){
+ const x=X();let order;
+ if(ids)order=shuffle(ids);
+ else{const p=shuffle(IT.filter(q=>S.topics.includes(q.t)&&(mode==='c'||q.w)).map(q=>q.id));order=S.count==='all'?p:p.slice(0,+S.count)}
+ x.order=order;x.i=0;x.ans={};x.done=false;x.perm={};
+ if(mode==='c')for(const id of order)x.perm[id]=shuffle(byId[id].o.map((_,k)=>k));
+ save();render();focusAns();
+}
+
+function renderStat(){
+ for(const t of TOP){const el=document.querySelector(`[data-n="${t.key}"]`);if(el)el.textContent=avail(t.key).length}
+ const x=X(),n=x.order.length,ans=x.order.filter(has),ok=ans.filter(isOk).length;
+ const rows=TOP.map(t=>{
+  const ids=x.order.filter(y=>byId[y].t===t.key);if(!ids.length)return '';
+  const o=ids.filter(y=>has(y)&&isOk(y)).length,w=ids.filter(y=>has(y)&&!isOk(y)).length;
+  return `<div class="st"><div class="sl"><span>${esc(t.name)}</span><span>${o} из ${ids.length}</span></div><div class="sb"><i class="o" style="width:${o/ids.length*100}%"></i><i class="x" style="width:${w/ids.length*100}%"></i></div></div>`}).join('');
+ stat.innerHTML=n?`<p class="sum"><b>${ok}</b> верно · <b>${ans.length-ok}</b> ${mode==='c'?'с ошибкой':'подсмотрено'} · <b>${n-ans.length}</b> осталось</p>${rows}`:'<p class="sum">Тест ещё не начат.</p>';
+}
+
+function head(id,q){
+ const x=X(),n=x.order.length;
+ return `<div class="meta"><span>Вопрос <b>${x.i+1}</b> из ${n}</span><span>${esc(tName[q.t])}</span></div><div class="bar" style="gap:${n>40?1:3}px">${x.order.map(y=>`<i class="${has(y)?(isOk(y)?'o':'x'):(y===id?'c':'')}"></i>`).join('')}</div><h2 class="q">${esc(q.q)}</h2>`;
+}
+const navBtns=(done,last)=>`<span class="grp"><button class="btn" id="prev"${X().i?'':' disabled'}>← Назад</button><button class="btn${done?' pri':''}" id="next"${done?'':' disabled'}>${last?'Результаты':'Дальше →'}</button></span>`;
+const theoryLink=q=>`<br><a href="#${q.t}">Теория: ${esc(tName[q.t])} →</a>`;
+
+function render(){
+ renderStat();
+ const x=X();
+ if(!x.order.length){card.innerHTML='<p class="q">Отметьте хотя бы одну тему в настройках и нажмите «Новый тест».</p>';return}
+ if(x.done){renderResult();return}
+ mode==='c'?renderC():renderW();
+}
+
+function renderC(){
+ const x=X(),id=x.order[x.i],q=byId[id],a=x.ans[id],done=a!==undefined;
+ card.innerHTML=head(id,q)+`<p class="sub">Выберите верную запись.</p>
+<div class="opts">${x.perm[id].map((k,j)=>`<button class="opt${done?(k===q.a?' ok':k===a?' bad':''):''}" data-k="${k}"${done?' disabled':''}><span class="k">${done&&k===q.a?'✓':done&&k===a?'✗':j+1}</span><span class="tx">$${esc(q.o[k])}$</span></button>`).join('')}</div>
+${done?`<div class="fb${a===q.a?'':' bad'}"><b>${a===q.a?'Верно.':'Неверно.'}</b> ${esc(q.e)}${theoryLink(q)}</div>`:''}
+<div class="nav"><span></span>${navBtns(done,x.i===x.order.length-1)}</div>`;
+ math(card);
+}
+
+function renderW(){
+ const x=X(),id=x.order[x.i],q=byId[id],a=x.ans[id]||{},done=!!(a.ok||a.shown),tp=TOP.find(t=>t.key===q.t);
+ card.innerHTML=head(id,q)+`<p class="sub">Введите правую часть формулы.</p>
+<div class="eq"><span class="lhs">$${esc(lhsFull(q))}$</span><input id="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Правая часть формулы" placeholder="например: sigma*T^4" value="${esc(a.txt||'')}"${done?' readonly':''}></div>
+<div id="pv" class="pv" aria-live="polite"></div>
+${done?'':`<div class="chips">${tp.chips.filter(c=>SYM[c]).map(c=>`<button class="chip" data-ins="${esc(c)}" title="${esc(SYM[c].m)}">$${esc(SYM[c].tex)}$<code>${esc(c)}</code></button>`).join('')}</div>
+<div class="chips">${OPS.map(o=>`<button class="chip" data-ins="${esc(o)}"><code>${esc(o.replace('()','( )'))}</code></button>`).join('')}</div>`}
+${!done&&a.msg?`<div class="fb bad"><b>Пока не совпадает.</b> ${esc(a.msg)}</div>`:''}
+${done?`<div class="fb${a.ok?'':' bad'}"><b>${a.ok?(a.tries>1?`Верно, с ${a.tries}-й попытки.`:'Верно.'):'Правильная формула:'}</b><span class="fm">$$${esc(q.o[q.a])}$$</span>${esc(q.e)}${theoryLink(q)}</div>`:''}
+<div class="nav">${done?'<span></span>':'<span class="grp"><button class="btn pri" id="chk">Проверить</button><button class="btn" id="show">Показать ответ</button></span>'}${navBtns(done,x.i===x.order.length-1)}</div>`;
+ math(card);preview();
+}
+
+function preview(){
+ const i=$('#ans'),pv=$('#pv');if(!i||!pv)return;
+ const q=byId[X().order[X().i]],v=i.value.trim();
+ if(!v){pv.className='pv';pv.innerHTML='<span class="ph">Здесь появится формула так, как её понял тест</span>';return}
+ try{const ast=parse(v);pv.className='pv';pv.innerHTML=kx(lhsFull(q)+' '+toTex(ast))}
+ catch(e){pv.className='pv err';pv.textContent=e instanceof PErr?e.message:'Не удалось разобрать выражение'}
+}
+
+function renderResult(){
+ const x=X(),n=x.order.length,ok=x.order.filter(isOk).length,pct=Math.round(ok/n*100),wrong=x.order.filter(y=>!isOk(y));
+ const first=mode==='w'?x.order.filter(y=>isOk(y)&&x.ans[y].tries===1).length:0;
+ const v=pct>=85?'Отлично: формулы держатся крепко.':pct>=70?'Хорошо, осталось подтянуть пару тем.':pct>=50?'Основа есть — загляните в теорию по слабым темам.':'Стоит перечитать теорию и пройти тест ещё раз.';
+ const yours=id=>{
+  const q=byId[id],a=x.ans[id];
+  if(mode==='c')return a===undefined?'—':`$${esc(q.o[a])}$`;
+  if(!a||!a.txt)return '—';
+  try{return `$${esc(lhsFull(q)+' '+toTex(parse(a.txt)))}$`}catch(e){return `<code>${esc(a.txt)}</code>`}
+ };
+ card.innerHTML=`<div class="res"><div class="big">${ok}<small> из ${n}</small></div><div><p class="pct">${pct}% ${mode==='c'?'верных ответов':'формул введено верно'}</p>${mode==='w'?`<p>С первой попытки: ${first}</p>`:''}<p>${v}</p></div></div>
+<div class="nav" style="justify-content:flex-start"><button class="btn pri" id="again">Новый тест</button>${wrong.length?`<button class="btn" id="retry">Повторить ошибки (${wrong.length})</button>`:''}<a class="btn" href="#theory">Открыть теорию</a></div>
+${wrong.length?`<h3 class="mh">Разбор ошибок</h3><ul class="mis">${wrong.map(id=>{const q=byId[id];return `<li><p class="mq">${esc(q.q)}</p><p><span class="tag x">${mode==='c'?'Ваш ответ':'Ваш ввод'}</span> ${yours(id)}</p><p><span class="tag o">Верно</span> $${esc(q.o[q.a])}$</p><p class="me">${esc(q.e)}</p></li>`}).join('')}</ul>`:''}`;
+ math(card);
+}
+
+/* ---------- действия ---------- */
+const scrollNav=()=>{const nv=card.querySelector('.nav');if(nv&&nv.getBoundingClientRect().bottom>innerHeight)nv.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})};
+function choose(k){
+ const x=X(),id=x.order[x.i];if(mode!=='c'||x.done||!id||has(id))return;
+ x.ans[id]=k;save();render();scrollNav();
+ const nx=$('#next');if(nx)nx.focus({preventScroll:true});
+}
+function check(){
+ const x=X(),id=x.order[x.i],q=byId[id],i=$('#ans');if(!i||!q.w)return;
+ const a=x.ans[id]||(x.ans[id]={tries:0});if(a.ok||a.shown)return;
+ a.txt=i.value;
+ let ast;try{ast=parse(i.value)}catch(e){const pv=$('#pv');pv.className='pv err';pv.textContent=e instanceof PErr?e.message:'Не удалось разобрать выражение';i.focus();return}
+ a.tries=(a.tries||0)+1;
+ const r=compare(q.w.ast,ast,q.w.defs);
+ if(r.ok){a.ok=true;a.msg=''}else a.msg=r.msg;
+ save();render();
+ if(r.ok){scrollNav();const nx=$('#next');if(nx)nx.focus({preventScroll:true})}
+ else{const j=$('#ans');if(j){j.focus({preventScroll:true});j.setSelectionRange(j.value.length,j.value.length)}}
+}
+function reveal(){
+ const x=X(),id=x.order[x.i],a=x.ans[id]||(x.ans[id]={tries:0});
+ const i=$('#ans');if(i)a.txt=i.value;
+ a.shown=true;save();render();scrollNav();
+ const nx=$('#next');if(nx)nx.focus({preventScroll:true});
+}
+function go(d){
+ const x=X();if(x.done||!x.order.length)return;
+ if(d>0){if(!has(x.order[x.i]))return;if(x.i===x.order.length-1)x.done=true;else x.i++}
+ else{if(!x.i)return;x.i--}
+ save();render();toCard();focusAns();
+}
+function ins(s){
+ const i=$('#ans');if(!i||i.readOnly)return;
+ const a=i.selectionStart??i.value.length,b=i.selectionEnd??a,pre=i.value.slice(0,a),post=i.value.slice(b);
+ const fn=s.endsWith('()');let t=fn?s.slice(0,-1):s;
+ if(/^[A-Za-z]/.test(t)&&/[A-Za-z0-9')]\s*$/.test(pre))t='*'+t;
+ i.value=pre+t+(fn?')':'')+post;
+ const pos=(pre+t).length;i.focus();i.setSelectionRange(pos,pos);
+ i.dispatchEvent(new Event('input',{bubbles:true}));
+}
+
+card.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('opt'))choose(+b.dataset.k);
+ else if(b.classList.contains('chip'))ins(b.dataset.ins);
+ else if(b.id==='chk')check();
+ else if(b.id==='show')reveal();
+ else if(b.id==='next')go(1);
+ else if(b.id==='prev')go(-1);
+ else if(b.id==='again'){newTest();toCard()}
+ else if(b.id==='retry'){newTest(X().order.filter(y=>!isOk(y)));toCard()}
+});
+card.addEventListener('input',e=>{
+ if(e.target.id!=='ans')return;
+ const x=X(),id=x.order[x.i];(x.ans[id]||(x.ans[id]={tries:0})).txt=e.target.value;preview();
+});
+card.addEventListener('keydown',e=>{
+ if(e.target.id==='ans'&&e.key==='Enter'){e.preventDefault();has(X().order[X().i])?go(1):check()}
+});
+addEventListener('keydown',e=>{
+ if($('#v-test').hidden||!S||X().done||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.target.closest&&e.target.closest('input,select,textarea'))return;
+ const x=X(),id=x.order[x.i];if(!id)return;
+ if(mode==='c'&&/^[1-4]$/.test(e.key)){const k=x.perm[id][+e.key-1];if(k!==undefined){e.preventDefault();choose(k)}}
+ else if(e.key==='ArrowRight')go(1);
+ else if(e.key==='ArrowLeft')go(-1);
+});
+
+function sync(){
+ for(const c of $$('#topics input'))c.checked=S.topics.includes(c.value);
+ const r=document.querySelector(`input[name=cnt][value="${S.count}"]`);if(r)r.checked=true;
+ $('#new').disabled=!S.topics.length;
+}
+$('#topics').addEventListener('change',()=>{S.topics=$$('#topics input').filter(c=>c.checked).map(c=>c.value);$('#new').disabled=!S.topics.length;save()});
+for(const r of $$('input[name=cnt]'))r.addEventListener('change',()=>{S.count=r.value;save()});
+$('#new').addEventListener('click',()=>{if(!S.topics.length)return;newTest();toCard()});
+
+let kbDone=false;
+function renderKb(){
+ $('#kbt').innerHTML='<div class="kr h"><span>Символ</span><span>Ввод</span><span>Что означает</span></div>'+Object.values(SYM).map(s=>`<div class="kr"><span>$${esc(s.tex)}$</span><code>${esc(s.c)}</code><span>${esc(s.m)}</span></div>`).join('');
+ math($('#kb'));kbDone=true;
+}
+
+/* ---------- рисунки теории ---------- */
+const svg=$('#planck');
+const pl=(l,T)=>1/(l**5*(Math.exp(1.4388e-2/(l*T))-1));
+function drawPlanck(){
+ const w=svg.clientWidth,h=260;if(!w)return;
+ const L=40,R=14,T0=18,B=34,Xp=l=>L+(l-100)/1900*(w-L-R),norm=pl(2.898e-3/6000,6000),Y=v=>T0+(1-v/1.08)*(h-T0-B);
+ const stops=[[0,'#6a00c8'],[.08,'#3d2bff'],[.29,'#00a8ff'],[.4,'#00d86a'],[.55,'#ffe600'],[.7,'#ff8c00'],[.85,'#ff2a1a'],[1,'#a00000']];
+ let s=`<defs><linearGradient id="vis" x1="0" x2="1">${stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`;
+ s+=`<rect x="${Xp(380)}" y="${T0}" width="${Xp(750)-Xp(380)}" height="${h-T0-B}" fill="url(#vis)" opacity=".16"/>`;
+ s+=`<text x="${(Xp(380)+Xp(750))/2}" y="${h-B-8}" text-anchor="middle" class="ax">видимый</text>`;
+ s+=`<line x1="${L}" y1="${h-B}" x2="${w-R}" y2="${h-B}" class="axl"/><line x1="${L}" y1="${T0}" x2="${L}" y2="${h-B}" class="axl"/>`;
+ for(const l of [500,1000,1500,2000])s+=`<line x1="${Xp(l)}" y1="${h-B}" x2="${Xp(l)}" y2="${h-B+5}" class="axl"/><text x="${Xp(l)}" y="${h-B+20}" text-anchor="${l===2000?'end':'middle'}" class="ax">${l}</text>`;
+ s+=`<text x="${w-R}" y="${h-B-8}" text-anchor="end" class="ax">λ, нм</text><text x="${L+6}" y="${T0+4}" class="ax">r(λ, T)</text>`;
+ let p='';for(let T=3800;T<=6080;T+=40){const l=2.898e-3/T;p+=(p?'L':'M')+Xp(l*1e9).toFixed(1)+' '+Y(pl(l,T)/norm).toFixed(1)}
+ s+=`<path d="${p}" class="dash"/>`;
+ for(const [T,c] of [[6000,'var(--acc)'],[5000,'var(--c5)'],[4000,'var(--c4)']]){
+  let d='';for(let l=120;l<=2000;l+=10)d+=(d?'L':'M')+Xp(l).toFixed(1)+' '+Y(pl(l*1e-9,T)/norm).toFixed(1);
+  const lm=2.898e-3/T*1e9,v=pl(lm*1e-9,T)/norm;
+  s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="${Xp(lm).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4" fill="${c}"/><text x="${(Xp(lm)+8).toFixed(1)}" y="${(Y(v)-6).toFixed(1)}" class="tl" fill="${c}">${T} K</text>`;
+ }
+ svg.innerHTML=s;
+}
+const ro=new ResizeObserver(drawPlanck);ro.observe(svg);
+{const Xw=x=>40+240*x,Yw=x=>160-120*Math.sin(Math.PI*x)**2;let c='',a='M40 160';
+ for(let i=0;i<=60;i++){const x=i/60,pt=Xw(x).toFixed(1)+' '+Yw(x).toFixed(1);c+=(i?'L':'M')+pt;if(i<=20)a+='L'+pt}
+ $('#psiC').setAttribute('d',c);$('#psiA').setAttribute('d',a+'L120 160Z')}
+
+/* ---------- разделы ---------- */
+const TH=['theory','t7','t8','t9','t10','t11','consts'];
+let thMath=false;
+function route(){
+ const h=location.hash.slice(1),th=TH.includes(h),cur=th?'th':h==='input'?'w':'c';
+ $('#v-test').hidden=th;$('#v-theory').hidden=!th;
+ for(const [id,k] of [['tab-c','c'],['tab-w','w'],['tab-th','th']]){const el=$('#'+id);if(k===cur)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
+ if(th){
+  if(!thMath){math($('#v-theory'));thMath=true}
+  drawPlanck();
+  const el=h==='theory'?null:document.getElementById(h);
+  if(el)el.scrollIntoView({block:'start'});
+  return;
+ }
+ mode=cur;
+ $('#kb').hidden=mode!=='w';$('#hint-c').hidden=mode!=='c';$('#hint-w').hidden=mode!=='w';
+ if(mode==='w'&&!kbDone)renderKb();
+ sync();
+ if(!X().order.length&&S.topics.length)newTest();else render();
+ toCard();focusAns();
+}
+addEventListener('hashchange',route);
+
+window.claude?.hot?.snapshot(()=>S);
+const start=d=>{
+ const blank=()=>({order:[],i:0,ans:{},perm:{},done:false});
+ const src=d&&d.c?d:load();
+ S={topics:TOP.map(t=>t.key),count:'20',c:blank(),w:blank()};
+ if(src&&typeof src==='object'){
+  if(Array.isArray(src.topics))S.topics=src.topics.filter(k=>tName[k]);
+  if(['10','20','30','all'].includes(String(src.count)))S.count=String(src.count);
+  for(const m of ['c','w']){
+   const s=src[m];if(!s||typeof s!=='object')continue;
+   const x=S[m];
+   x.order=(Array.isArray(s.order)?s.order:[]).filter(id=>byId[id]&&(m==='c'||byId[id].w));
+   if(s.ans&&typeof s.ans==='object')x.ans=s.ans;
+   if(s.perm&&typeof s.perm==='object')x.perm=s.perm;
+   x.i=Math.min(Math.max(0,s.i|0),Math.max(0,x.order.length-1));
+   x.done=!!s.done&&x.order.length>0;
+  }
+ }
+ for(const id of S.c.order){const p=S.c.perm[id];if(!Array.isArray(p)||p.length!==byId[id].o.length)S.c.perm[id]=shuffle(byId[id].o.map((_,k)=>k))}
+ route();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
